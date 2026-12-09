@@ -1,0 +1,1444 @@
+<title>Sales &amp; Revenue Analysis Dashboard</title>
+<meta name="claude:search" content="Interactive sales and revenue analysis dashboard. Import an Excel or CSV file, or use the built-in sample, then explore KPI tiles, a monthly revenue trend, category, region and top-product charts with date filters and clickable slicers. Similar to a Power BI or Excel sales report.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm column. Filters first, KPI row, wide trend chart, three comparison charts, then insights + product table. Blue is the only data hue; status colors are reserved for deltas. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#191919; --fg2:#5b626e;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --s1:#257de0; --btn:#1b64be; --btnfg:#ffffff; --tint:rgba(37,125,224,.12);
+  --good:#006c10; --bad:#b42324;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0b0b; --surface:#191919; --fg:#efefef; --fg2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --s1:#338ced; --btn:#338ced; --btnfg:#0b0b0b; --tint:rgba(51,140,237,.20);
+    --good:#53c556; --bad:#ff7b7c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0b0b; --surface:#191919; --fg:#efefef; --fg2:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --s1:#338ced; --btn:#338ced; --btnfg:#0b0b0b; --tint:rgba(51,140,237,.20);
+  --good:#53c556; --bad:#ff7b7c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.5}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start}
+.top>div{min-width:0}
+h1{font-size:clamp(20px,3.2vw,26px);line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:14px;margin:0;font-weight:600}
+.muted{color:var(--fg2);margin:4px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--axis)}
+.btn.primary{background:var(--btn);color:var(--btnfg);border-color:transparent}
+.err{margin:0;padding:10px 14px;border-radius:8px;border:1px solid var(--bad);color:var(--bad);background:var(--surface)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;min-width:0}
+.filters{display:flex;flex-direction:column;gap:14px}
+.frow{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field>span,.slicer>span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2)}
+select,input[type=date]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:7px 10px;max-width:100%}
+.slicers{display:flex;flex-wrap:wrap;gap:12px 28px}
+.slicer{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;padding:5px 12px;border-radius:999px;border:1px solid var(--axis);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--tint);border-color:var(--s1);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi .l{font-size:12px;color:var(--fg2);font-weight:500}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.delta{font-size:12px;font-weight:500;color:var(--fg2)}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+.chead{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.seg{display:flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;padding:5px 12px;border:0;background:var(--surface);color:var(--fg);cursor:pointer}
+.seg button+button{border-left:1px solid var(--axis)}
+.seg button[aria-pressed=true]{background:var(--tint);font-weight:600}
+.box{position:relative;height:300px}
+.box.s{height:250px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.hint{font-size:12px;color:var(--fg2);margin:8px 0 0}
+.insights{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.insights li{padding-left:14px;position:relative}
+.insights li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--s1)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:left;white-space:nowrap}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.share{display:inline-block;height:6px;border-radius:3px;background:var(--s1);vertical-align:middle;margin-right:6px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--fg2);font-size:12px}
+.empty{margin:0;text-align:center;color:var(--fg2)}
+.drop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--tint);border:3px dashed var(--s1);font-size:18px;font-weight:600;z-index:20}
+body.dragging .drop{display:flex}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--tint);padding:1px 5px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Sales &amp; Revenue Analysis Dashboard</h1>
+      <p id="source" class="muted">Loading data…</p>
+    </div>
+    <div class="actions">
+      <button id="importBtn" class="btn primary" type="button">Import Excel / CSV</button>
+      <input id="file" type="file" accept=".csv,.xlsx,.xls,text/csv" style="display:none">
+      <button id="sample" class="btn" type="button">Use sample data</button>
+    </div>
+  </header>
+  <p id="err" class="err" role="alert" hidden></p>
+
+  <section class="card filters" aria-label="Filters and slicers">
+    <div class="frow">
+      <label class="field"><span>Period</span>
+        <select id="preset">
+          <option value="all">All time</option>
+          <option value="30d">Last 30 days</option>
+          <option value="3m">Last 3 months</option>
+          <option value="6m">Last 6 months</option>
+          <option value="12m">Last 12 months</option>
+          <option value="custom">Custom</option>
+        </select></label>
+      <label class="field"><span>From</span><input id="from" type="date"></label>
+      <label class="field"><span>To</span><input id="to" type="date"></label>
+      <label class="field"><span>Product</span><select id="product"></select></label>
+      <button id="reset" class="btn" type="button">Reset filters</button>
+    </div>
+    <div class="slicers">
+      <div class="slicer" id="catSlicer"><span>Category</span><div class="chips" id="cats"></div></div>
+      <div class="slicer" id="regSlicer"><span>Region</span><div class="chips" id="regs"></div></div>
+    </div>
+  </section>
+
+  <p id="empty" class="empty card" hidden>No orders match these filters. Widen the period or reset the filters.</p>
+
+  <section class="kpis" id="kpis" aria-label="Key performance indicators"></section>
+
+  <section class="card">
+    <div class="chead">
+      <h2 id="trendTitle">Revenue trend by month</h2>
+      <div class="seg" id="metric" role="group" aria-label="Trend metric">
+        <button type="button" data-m="revenue" aria-pressed="true">Revenue</button>
+        <button type="button" data-m="orders" aria-pressed="false">Orders</button>
+        <button type="button" data-m="units" aria-pressed="false" id="unitsBtn">Units</button>
+      </div>
+    </div>
+    <div class="box"><canvas id="cTrend" role="img" aria-label="Monthly trend line chart"></canvas></div>
+    <details><summary>View monthly data as a table</summary><div class="tw"><table id="mtable"></table></div></details>
+  </section>
+
+  <section class="grid3">
+    <div class="card"><div class="chead"><h2>Revenue by category</h2></div><div class="box s"><canvas id="cCat" role="img" aria-label="Revenue by category bar chart"></canvas></div><p class="hint">Click a bar to filter the whole dashboard.</p></div>
+    <div class="card"><div class="chead"><h2>Revenue by region</h2></div><div class="box s"><canvas id="cReg" role="img" aria-label="Revenue by region bar chart"></canvas></div><p class="hint">Click a bar to filter the whole dashboard.</p></div>
+    <div class="card"><div class="chead"><h2>Top 5 products by revenue</h2></div><div class="box s"><canvas id="cProd" role="img" aria-label="Top five products bar chart"></canvas></div><p class="hint">Click a bar to filter by product.</p></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><div class="chead"><h2>Key insights</h2></div><ul class="insights" id="insights"></ul></div>
+    <div class="card"><div class="chead"><h2>Product performance</h2></div><div class="tw"><table id="ptable"></table></div></div>
+  </section>
+
+  <details class="card">
+    <summary>Import format</summary>
+    <p class="hint">Use an <code>.xlsx</code> or <code>.csv</code> file with a header row. Required: a date column (<code>Order Date</code>), <code>Product</code>, and <code>Revenue</code> (or <code>Quantity</code> and <code>Unit Price</code>). Optional: <code>Order ID</code>, <code>Category</code>, <code>Region</code>, <code>Cost</code> (total cost of the line, enables profit margin). Data from any database can be exported as CSV and imported the same way. Everything runs in your browser; no file is uploaded.</p>
+  </details>
+</div>
+<div class="drop">Drop an Excel or CSV file to import</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script id="logic">
+/* ---------- data logic (no DOM) ---------- */
+var DAY=86400000;
+var ALIASES={
+ date:['orderdate','date','saledate','invoicedate','transactiondate','purchasedate'],
+ product:['product','productname','item','itemname'],
+ category:['category','productcategory','department','segment'],
+ region:['region','state','zone','area','territory','location','city'],
+ qty:['quantity','qty','units','unitssold','quantitysold'],
+ price:['unitprice','price','rate','sellingprice'],
+ revenue:['revenue','sales','amount','totalsales','salesamount','totalrevenue','netsales','total'],
+ cost:['cost','totalcost','cogs','costofgoodssold'],
+ id:['orderid','orderno','ordernumber','invoiceno','invoice','transactionid','order']
+};
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'');}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function parseCSV(text){
+  text=text.replace(/^﻿/,'');
+  var rows=[],row=[],cur='',q=false,i,ch;
+  for(i=0;i<text.length;i++){
+    ch=text[i];
+    if(q){
+      if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; }
+      else cur+=ch;
+    } else if(ch==='"'){ q=true; }
+    else if(ch===','){ row.push(cur); cur=''; }
+    else if(ch==='\n'||ch==='\r'){
+      if(ch==='\r'&&text[i+1]==='\n') i++;
+      row.push(cur); cur='';
+      if(row.length>1||row[0]!=='') rows.push(row);
+      row=[];
+    } else cur+=ch;
+  }
+  if(cur!==''||row.length){ row.push(cur); if(row.length>1||row[0]!=='') rows.push(row); }
+  if(!rows.length) return [];
+  var head=rows[0].map(function(h){return h.trim();});
+  return rows.slice(1).map(function(r){var o={};head.forEach(function(h,j){o[h]=r[j]===undefined?'':r[j];});return o;});
+}
+function mkDate(y,m,d){ if(m<1||m>12||d<1||d>31) return null; return Date.UTC(y,m-1,d); }
+function parseDate(v){
+  if(v instanceof Date){ if(isNaN(v)) return null; return Date.UTC(v.getFullYear(),v.getMonth(),v.getDate()); }
+  if(typeof v==='number'){ return (v>20000&&v<80000)? Date.UTC(1899,11,30)+Math.round(v)*DAY : null; }
+  var s=String(v).trim(); if(!s) return null;
+  var m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+  if(m) return mkDate(+m[1],+m[2],+m[3]);
+  m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);
+  if(m){ var a=+m[1],b=+m[2],y=+m[3]; if(y<100) y+=2000; var d=a,mo=b; if(b>12&&a<=12){d=b;mo=a;} return mkDate(y,mo,d); }
+  var t=Date.parse(s); if(!isNaN(t)){ var dd=new Date(t); return Date.UTC(dd.getFullYear(),dd.getMonth(),dd.getDate()); }
+  return null;
+}
+function parseNum(v){
+  if(typeof v==='number') return isFinite(v)?v:null;
+  var s=String(v).replace(/[₹$€£,\s]/g,'').replace(/^\((.*)\)$/,'-$1');
+  if(s==='') return null; var n=Number(s); return isFinite(n)?n:null;
+}
+function buildDataset(objs){
+  if(!objs||!objs.length) return {error:'The file has no data rows.'};
+  var keys=Object.keys(objs[0]), nk=keys.map(norm), col={}, f, k, i;
+  for(f in ALIASES){ for(k=0;k<ALIASES[f].length;k++){ i=nk.indexOf(ALIASES[f][k]); if(i>-1){ col[f]=keys[i]; break; } } }
+  var missing=[];
+  if(!col.date) missing.push('a date column (for example Order Date)');
+  if(!col.product) missing.push('a product column (for example Product)');
+  if(!col.revenue&&!(col.qty&&col.price)) missing.push('a revenue column (Revenue or Sales), or both Quantity and Unit Price');
+  if(missing.length) return {error:'Could not find '+missing.join(', ')+'. Columns in this file: '+keys.join(', ')+'.'};
+  var rows=[], skipped=0, min=Infinity, max=-Infinity;
+  objs.forEach(function(o){
+    var t=parseDate(o[col.date]);
+    var qty=col.qty?parseNum(o[col.qty]):null;
+    var rev=col.revenue?parseNum(o[col.revenue]):null;
+    if(rev===null&&col.qty&&col.price){ var p=parseNum(o[col.price]); if(qty!==null&&p!==null) rev=qty*p; }
+    if(t===null||rev===null){ skipped++; return; }
+    var d=new Date(t);
+    var r={
+      id:col.id?String(o[col.id]).trim():'', t:t, mi:d.getUTCFullYear()*12+d.getUTCMonth(),
+      product:String(o[col.product]).trim()||'Unknown',
+      category:col.category?(String(o[col.category]).trim()||'Unspecified'):'Unspecified',
+      region:col.region?(String(o[col.region]).trim()||'Unspecified'):'Unspecified',
+      qty:qty===null?0:qty, rev:rev, cost:col.cost?parseNum(o[col.cost]):null
+    };
+    rows.push(r); if(t<min) min=t; if(t>max) max=t;
+  });
+  if(!rows.length) return {error:'No usable rows. Check that dates and revenue values are filled in.'};
+  function uniq(key){ var m={}; rows.forEach(function(r){m[r[key]]=(m[r[key]]||0)+r.rev;}); return Object.keys(m).sort(function(a,b){return m[b]-m[a];}); }
+  return {rows:rows,skipped:skipped,min:min,max:max,count:rows.length,
+    hasCost:!!col.cost&&rows.some(function(r){return r.cost!==null;}), hasQty:!!col.qty,
+    hasCat:!!col.category, hasReg:!!col.region,
+    products:uniq('product').sort(), cats:uniq('category'), regs:uniq('region')};
+}
+function addMonths(t,n){ var d=new Date(t); return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,d.getUTCDate()); }
+function presetRange(name,ds){
+  var to=ds.max, from=ds.min;
+  if(name==='30d') from=to-29*DAY;
+  else if(name==='3m') from=addMonths(to,-3)+DAY;
+  else if(name==='6m') from=addMonths(to,-6)+DAY;
+  else if(name==='12m') from=addMonths(to,-12)+DAY;
+  return [Math.max(from,ds.min),to];
+}
+function applyFilters(rows,st){
+  return rows.filter(function(r){
+    return r.t>=st.from&&r.t<=st.to&&(!st.product||r.product===st.product)&&
+      (!st.cats.size||st.cats.has(r.category))&&(!st.regs.size||st.regs.has(r.region));
+  });
+}
+function summarize(rows){
+  var rev=0,units=0,cost=0,costRows=0,ids={},nIds=0,noId=0;
+  rows.forEach(function(r){
+    rev+=r.rev; units+=r.qty;
+    if(r.cost!==null){cost+=r.cost;costRows++;}
+    if(r.id){ if(!ids[r.id]){ids[r.id]=1;nIds++;} } else noId++;
+  });
+  var orders=nIds+noId;
+  return {rev:rev,units:units,orders:orders,aov:orders?rev/orders:0,
+    margin:(costRows&&rev)?(rev-cost)/rev:null};
+}
+function groupSum(rows,key){
+  var m={}; rows.forEach(function(r){m[r[key]]=(m[r[key]]||0)+r.rev;});
+  return Object.keys(m).map(function(k){return [k,m[k]];}).sort(function(a,b){return b[1]-a[1];});
+}
+function monthly(rows,metric){
+  if(!rows.length) return {mi:[],vals:[]};
+  var lo=Infinity,hi=-Infinity,sum={},sets={};
+  rows.forEach(function(r){
+    if(r.mi<lo) lo=r.mi; if(r.mi>hi) hi=r.mi;
+    if(metric==='revenue') sum[r.mi]=(sum[r.mi]||0)+r.rev;
+    else if(metric==='units') sum[r.mi]=(sum[r.mi]||0)+r.qty;
+    else { if(!sets[r.mi]) sets[r.mi]={}; sets[r.mi][r.id||('row'+Math.random())]=1; }
+  });
+  var mi=[],vals=[];
+  for(var m=lo;m<=hi;m++){
+    mi.push(m);
+    vals.push(metric==='orders'?(sets[m]?Object.keys(sets[m]).length:0):(sum[m]||0));
+  }
+  return {mi:mi,vals:vals};
+}
+var inr=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+function trimN(n){ return String(Math.round(n*100)/100); }
+function money(v){
+  var a=Math.abs(v), s=v<0?'-':'';
+  if(a>=1e7) return s+'₹'+trimN(a/1e7)+' Cr';
+  if(a>=1e5) return s+'₹'+trimN(a/1e5)+' L';
+  return s+'₹'+inr.format(Math.round(a));
+}
+function moneyFull(v){ return '₹'+inr.format(Math.round(v)); }
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function monthShort(mi){ return MON[mi%12]+' '+String(Math.floor(mi/12)).slice(2); }
+function monthFull(mi){ return MONF[mi%12]+' '+Math.floor(mi/12); }
+function dateLabel(t){ var d=new Date(t); return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear(); }
+function isoDay(t){ return new Date(t).toISOString().slice(0,10); }
+function insights(rows,ds){
+  if(!rows.length) return ['No orders match the current filters.'];
+  var out=[], total=0; rows.forEach(function(r){total+=r.rev;});
+  var mo=monthly(rows,'revenue');
+  if(mo.mi.length>1){
+    var bi=0; mo.vals.forEach(function(v,i){if(v>mo.vals[bi]) bi=i;});
+    out.push('<strong>'+monthFull(mo.mi[bi])+'</strong> was the strongest month with '+money(mo.vals[bi])+' in revenue.');
+    var n=mo.vals.length, a=mo.vals[n-1], b=mo.vals[n-2];
+    if(b>0){ var g=(a-b)/b*100; out.push('The latest month ('+monthShort(mo.mi[n-1])+') is '+(g>=0?'up ':'down ')+'<strong>'+Math.abs(g).toFixed(1)+'%</strong> on '+monthShort(mo.mi[n-2])+'.'); }
+  }
+  var prods=groupSum(rows,'product');
+  out.push('<strong>'+esc(prods[0][0])+'</strong> is the top product and brings in '+(prods[0][1]/total*100).toFixed(1)+'% of revenue.');
+  if(ds.hasReg){ var rg=groupSum(rows,'region'); if(rg.length>1) out.push('<strong>'+esc(rg[0][0])+'</strong> leads the regions at '+(rg[0][1]/total*100).toFixed(1)+'% of revenue; '+esc(rg[rg.length-1][0])+' is lowest at '+(rg[rg.length-1][1]/total*100).toFixed(1)+'%.'); }
+  if(ds.hasCost&&ds.hasCat){
+    var cm={}; rows.forEach(function(r){ if(r.cost===null) return; var c=cm[r.category]||(cm[r.category]={rev:0,cost:0}); c.rev+=r.rev; c.cost+=r.cost; });
+    var ks=Object.keys(cm).filter(function(k){return cm[k].rev>0;}).sort(function(x,y){return (1-cm[y].cost/cm[y].rev)-(1-cm[x].cost/cm[x].rev);});
+    if(ks.length>1) out.push('<strong>'+esc(ks[0])+'</strong> has the best profit margin ('+((1-cm[ks[0]].cost/cm[ks[0]].rev)*100).toFixed(1)+'%), while '+esc(ks[ks.length-1])+' has the lowest ('+((1-cm[ks[ks.length-1]].cost/cm[ks[ks.length-1]].rev)*100).toFixed(1)+'%).');
+  }
+  return out;
+}
+</script>
+<script id="ui">
+/* ---------- dashboard UI ---------- */
+var SAMPLE_CSV=`Order ID,Order Date,Product,Category,Region,Quantity,Unit Price,Revenue,Cost
+ORD-10001,2025-01-02,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10002,2025-01-03,Sunglasses,Fashion,West,5,1424,7120,3373
+ORD-10003,2025-01-05,Sunglasses,Fashion,South,2,1499,2998,1349
+ORD-10004,2025-01-06,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10005,2025-01-08,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10006,2025-01-08,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10007,2025-01-08,Backpack,Fashion,South,2,1709,3418,1871
+ORD-10008,2025-01-08,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10009,2025-01-12,Laptop,Electronics,South,2,47699,95398,86918
+ORD-10010,2025-01-12,Water Purifier,Home & Kitchen,East,1,12999,12999,9099
+ORD-10011,2025-01-14,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10012,2025-01-15,Smartwatch,Electronics,North,1,5699,5699,3899
+ORD-10013,2025-01-15,Air Fryer,Home & Kitchen,East,2,5849,11698,8839
+ORD-10014,2025-01-18,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10015,2025-01-18,Smartwatch,Electronics,North,2,5399,10798,7799
+ORD-10016,2025-01-21,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10017,2025-01-21,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10018,2025-01-22,Wireless Earbuds,Electronics,North,2,2499,4998,2999
+ORD-10019,2025-01-24,Notebook Pack,Stationery,North,7,359,2513,1396
+ORD-10020,2025-01-28,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10021,2025-01-28,Gel Pen Set,Stationery,West,5,249,1245,523
+ORD-10022,2025-01-30,Wireless Earbuds,Electronics,North,1,2249,2249,1499
+ORD-10023,2025-01-30,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10024,2025-01-30,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10025,2025-02-01,Gel Pen Set,Stationery,West,4,237,948,418
+ORD-10026,2025-02-02,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10027,2025-02-02,Wireless Earbuds,Electronics,North,5,2249,11245,7497
+ORD-10028,2025-02-02,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10029,2025-02-03,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10030,2025-02-03,Water Purifier,Home & Kitchen,North,2,12999,25998,18199
+ORD-10031,2025-02-03,Sunglasses,Fashion,North,1,1499,1499,675
+ORD-10032,2025-02-03,Water Purifier,Home & Kitchen,West,2,11699,23398,18199
+ORD-10033,2025-02-04,Notebook Pack,Stationery,South,8,359,2872,1596
+ORD-10034,2025-02-04,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10035,2025-02-06,Gel Pen Set,Stationery,West,5,237,1185,523
+ORD-10036,2025-02-08,Backpack,Fashion,North,1,1799,1799,935
+ORD-10037,2025-02-10,Notebook Pack,Stationery,South,3,379,1137,598
+ORD-10038,2025-02-12,Air Fryer,Home & Kitchen,East,2,5849,11698,8839
+ORD-10039,2025-02-14,Smartwatch,Electronics,South,1,5999,5999,3899
+ORD-10040,2025-02-14,Laptop,Electronics,South,2,50349,100698,86918
+ORD-10041,2025-02-14,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10042,2025-02-17,Gel Pen Set,Stationery,North,5,249,1245,523
+ORD-10043,2025-02-18,Notebook Pack,Stationery,West,3,379,1137,598
+ORD-10044,2025-02-18,Laptop,Electronics,East,1,52999,52999,43459
+ORD-10045,2025-02-19,Running Shoes,Fashion,West,5,3134,15670,9072
+ORD-10046,2025-02-21,Notebook Pack,Stationery,North,2,379,758,399
+ORD-10047,2025-02-22,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10048,2025-02-23,Gel Pen Set,Stationery,West,7,249,1743,732
+ORD-10049,2025-02-24,Smartphone,Electronics,West,2,17099,34198,29638
+ORD-10050,2025-02-25,Backpack,Fashion,North,2,1619,3238,1871
+ORD-10051,2025-02-26,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10052,2025-02-26,Air Fryer,Home & Kitchen,West,2,6499,12998,8839
+ORD-10053,2025-02-27,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10054,2025-03-01,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10055,2025-03-02,Backpack,Fashion,West,1,1799,1799,935
+ORD-10056,2025-03-03,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10057,2025-03-04,Wireless Earbuds,Electronics,North,3,2249,6747,4498
+ORD-10058,2025-03-04,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10059,2025-03-05,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10060,2025-03-05,Gel Pen Set,Stationery,East,2,249,498,209
+ORD-10061,2025-03-05,Backpack,Fashion,North,1,1799,1799,935
+ORD-10062,2025-03-06,Gel Pen Set,Stationery,South,8,224,1792,837
+ORD-10063,2025-03-08,Wireless Earbuds,Electronics,West,5,2249,11245,7497
+ORD-10064,2025-03-08,Wireless Earbuds,Electronics,East,3,2374,7122,4498
+ORD-10065,2025-03-08,Notebook Pack,Stationery,West,7,399,2793,1396
+ORD-10066,2025-03-09,Notebook Pack,Stationery,East,7,379,2653,1396
+ORD-10067,2025-03-09,Gel Pen Set,Stationery,North,6,249,1494,627
+ORD-10068,2025-03-11,Mixer Grinder,Home & Kitchen,North,2,3499,6998,4619
+ORD-10069,2025-03-12,Smartphone,Electronics,East,2,18049,36098,29638
+ORD-10070,2025-03-13,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10071,2025-03-15,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10072,2025-03-17,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10073,2025-03-19,Smartphone,Electronics,East,1,18999,18999,14819
+ORD-10074,2025-03-20,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10075,2025-03-22,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10076,2025-03-24,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10077,2025-03-26,Sunglasses,Fashion,East,5,1499,7495,3373
+ORD-10078,2025-03-27,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10079,2025-03-27,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10080,2025-03-28,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10081,2025-03-28,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10082,2025-03-29,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10083,2025-03-30,Backpack,Fashion,South,1,1799,1799,935
+ORD-10084,2025-03-30,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10085,2025-03-30,Sunglasses,Fashion,South,4,1499,5996,2698
+ORD-10086,2025-04-02,Notebook Pack,Stationery,North,5,359,1795,998
+ORD-10087,2025-04-04,Running Shoes,Fashion,West,4,3299,13196,7258
+ORD-10088,2025-04-05,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10089,2025-04-07,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10090,2025-04-08,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10091,2025-04-13,Mixer Grinder,Home & Kitchen,South,3,3149,9447,6928
+ORD-10092,2025-04-13,Wireless Earbuds,Electronics,South,2,2249,4498,2999
+ORD-10093,2025-04-13,Notebook Pack,Stationery,West,2,399,798,399
+ORD-10094,2025-04-13,Smartwatch,Electronics,South,2,5699,11398,7799
+ORD-10095,2025-04-14,Notebook Pack,Stationery,North,3,379,1137,598
+ORD-10096,2025-04-15,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10097,2025-04-15,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10098,2025-04-17,Backpack,Fashion,East,4,1619,6476,3742
+ORD-10099,2025-04-18,Notebook Pack,Stationery,East,4,379,1516,798
+ORD-10100,2025-04-19,Mixer Grinder,Home & Kitchen,South,5,3499,17495,11547
+ORD-10101,2025-04-20,Notebook Pack,Stationery,South,5,399,1995,998
+ORD-10102,2025-04-21,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10103,2025-04-21,Smartwatch,Electronics,North,2,5399,10798,7799
+ORD-10104,2025-04-22,Air Fryer,Home & Kitchen,North,2,5849,11698,8839
+ORD-10105,2025-04-22,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10106,2025-04-24,Mixer Grinder,Home & Kitchen,West,3,3149,9447,6928
+ORD-10107,2025-04-26,Notebook Pack,Stationery,North,5,399,1995,998
+ORD-10108,2025-04-27,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10109,2025-04-28,Water Purifier,Home & Kitchen,North,2,12349,24698,18199
+ORD-10110,2025-04-29,Smartwatch,Electronics,South,1,5999,5999,3899
+ORD-10111,2025-04-29,Wireless Earbuds,Electronics,South,5,2499,12495,7497
+ORD-10112,2025-04-29,Mixer Grinder,Home & Kitchen,South,4,3149,12596,9237
+ORD-10113,2025-04-30,Sunglasses,Fashion,North,5,1499,7495,3373
+ORD-10114,2025-05-01,Gel Pen Set,Stationery,North,6,237,1422,627
+ORD-10115,2025-05-02,Notebook Pack,Stationery,South,6,379,2274,1197
+ORD-10116,2025-05-03,Backpack,Fashion,East,4,1799,7196,3742
+ORD-10117,2025-05-03,Air Fryer,Home & Kitchen,East,1,6499,6499,4419
+ORD-10118,2025-05-03,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10119,2025-05-04,Notebook Pack,Stationery,West,4,379,1516,798
+ORD-10120,2025-05-04,Wireless Earbuds,Electronics,North,5,2499,12495,7497
+ORD-10121,2025-05-07,Notebook Pack,Stationery,North,8,399,3192,1596
+ORD-10122,2025-05-08,Notebook Pack,Stationery,East,5,399,1995,998
+ORD-10123,2025-05-09,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10124,2025-05-09,Notebook Pack,Stationery,West,5,399,1995,998
+ORD-10125,2025-05-09,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10126,2025-05-09,Wireless Earbuds,Electronics,West,5,2249,11245,7497
+ORD-10127,2025-05-10,Water Purifier,Home & Kitchen,North,1,12349,12349,9099
+ORD-10128,2025-05-10,Mixer Grinder,Home & Kitchen,South,3,3499,10497,6928
+ORD-10129,2025-05-11,Running Shoes,Fashion,East,1,3134,3134,1814
+ORD-10130,2025-05-19,Sunglasses,Fashion,South,3,1424,4272,2024
+ORD-10131,2025-05-20,Notebook Pack,Stationery,West,2,379,758,399
+ORD-10132,2025-05-21,Backpack,Fashion,North,3,1799,5397,2806
+ORD-10133,2025-05-22,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10134,2025-05-23,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10135,2025-05-23,Mixer Grinder,Home & Kitchen,West,3,3149,9447,6928
+ORD-10136,2025-05-23,Running Shoes,Fashion,West,4,3134,12536,7258
+ORD-10137,2025-05-24,Wireless Earbuds,Electronics,East,1,2499,2499,1499
+ORD-10138,2025-05-24,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10139,2025-05-24,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10140,2025-05-25,Notebook Pack,Stationery,East,3,399,1197,598
+ORD-10141,2025-05-25,Backpack,Fashion,West,4,1709,6836,3742
+ORD-10142,2025-05-29,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10143,2025-05-29,Notebook Pack,Stationery,North,3,379,1137,598
+ORD-10144,2025-05-31,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10145,2025-06-01,Wireless Earbuds,Electronics,North,4,2374,9496,5998
+ORD-10146,2025-06-02,Water Purifier,Home & Kitchen,North,2,12349,24698,18199
+ORD-10147,2025-06-02,Sunglasses,Fashion,South,2,1499,2998,1349
+ORD-10148,2025-06-03,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10149,2025-06-03,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10150,2025-06-04,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10151,2025-06-05,Mixer Grinder,Home & Kitchen,East,3,3499,10497,6928
+ORD-10152,2025-06-05,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10153,2025-06-06,Notebook Pack,Stationery,North,6,359,2154,1197
+ORD-10154,2025-06-06,Backpack,Fashion,West,4,1619,6476,3742
+ORD-10155,2025-06-06,Backpack,Fashion,West,5,1709,8545,4677
+ORD-10156,2025-06-09,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10157,2025-06-10,Gel Pen Set,Stationery,West,4,249,996,418
+ORD-10158,2025-06-10,Laptop,Electronics,North,2,50349,100698,86918
+ORD-10159,2025-06-11,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10160,2025-06-15,Sunglasses,Fashion,East,1,1499,1499,675
+ORD-10161,2025-06-15,Gel Pen Set,Stationery,South,7,237,1659,732
+ORD-10162,2025-06-16,Laptop,Electronics,North,1,47699,47699,43459
+ORD-10163,2025-06-16,Gel Pen Set,Stationery,South,2,224,448,209
+ORD-10164,2025-06-17,Gel Pen Set,Stationery,South,7,224,1568,732
+ORD-10165,2025-06-17,Water Purifier,Home & Kitchen,North,2,11699,23398,18199
+ORD-10166,2025-06-18,Laptop,Electronics,North,2,47699,95398,86918
+ORD-10167,2025-06-21,Gel Pen Set,Stationery,West,7,249,1743,732
+ORD-10168,2025-06-21,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10169,2025-06-22,Air Fryer,Home & Kitchen,South,2,5849,11698,8839
+ORD-10170,2025-06-23,Gel Pen Set,Stationery,South,7,237,1659,732
+ORD-10171,2025-06-24,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10172,2025-06-25,Backpack,Fashion,East,5,1709,8545,4677
+ORD-10173,2025-06-25,Notebook Pack,Stationery,East,3,399,1197,598
+ORD-10174,2025-06-27,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10175,2025-06-28,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10176,2025-07-01,Laptop,Electronics,West,1,50349,50349,43459
+ORD-10177,2025-07-03,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10178,2025-07-03,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10179,2025-07-05,Gel Pen Set,Stationery,East,7,249,1743,732
+ORD-10180,2025-07-08,Gel Pen Set,Stationery,East,4,224,896,418
+ORD-10181,2025-07-08,Smartphone,Electronics,South,1,18049,18049,14819
+ORD-10182,2025-07-08,Running Shoes,Fashion,East,4,3299,13196,7258
+ORD-10183,2025-07-09,Gel Pen Set,Stationery,East,6,249,1494,627
+ORD-10184,2025-07-10,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10185,2025-07-11,Notebook Pack,Stationery,West,4,399,1596,798
+ORD-10186,2025-07-11,Wireless Earbuds,Electronics,West,1,2374,2374,1499
+ORD-10187,2025-07-12,Mixer Grinder,Home & Kitchen,North,3,3324,9972,6928
+ORD-10188,2025-07-13,Smartwatch,Electronics,South,1,5399,5399,3899
+ORD-10189,2025-07-13,Gel Pen Set,Stationery,North,8,237,1896,837
+ORD-10190,2025-07-13,Notebook Pack,Stationery,West,7,379,2653,1396
+ORD-10191,2025-07-13,Wireless Earbuds,Electronics,East,5,2499,12495,7497
+ORD-10192,2025-07-13,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10193,2025-07-14,Gel Pen Set,Stationery,West,8,249,1992,837
+ORD-10194,2025-07-15,Sunglasses,Fashion,North,3,1349,4047,2024
+ORD-10195,2025-07-16,Notebook Pack,Stationery,South,4,359,1436,798
+ORD-10196,2025-07-19,Mixer Grinder,Home & Kitchen,South,5,3324,16620,11547
+ORD-10197,2025-07-19,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10198,2025-07-21,Gel Pen Set,Stationery,West,5,249,1245,523
+ORD-10199,2025-07-21,Mixer Grinder,Home & Kitchen,East,1,3499,3499,2309
+ORD-10200,2025-07-23,Gel Pen Set,Stationery,South,2,249,498,209
+ORD-10201,2025-07-23,Smartphone,Electronics,West,2,18049,36098,29638
+ORD-10202,2025-07-23,Mixer Grinder,Home & Kitchen,West,3,3324,9972,6928
+ORD-10203,2025-07-27,Running Shoes,Fashion,South,4,3134,12536,7258
+ORD-10204,2025-07-28,Running Shoes,Fashion,West,1,3299,3299,1814
+ORD-10205,2025-07-29,Water Purifier,Home & Kitchen,East,1,12999,12999,9099
+ORD-10206,2025-07-29,Water Purifier,Home & Kitchen,East,2,12999,25998,18199
+ORD-10207,2025-07-30,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10208,2025-08-01,Mixer Grinder,Home & Kitchen,East,1,3324,3324,2309
+ORD-10209,2025-08-02,Backpack,Fashion,North,1,1799,1799,935
+ORD-10210,2025-08-03,Gel Pen Set,Stationery,North,7,249,1743,732
+ORD-10211,2025-08-04,Notebook Pack,Stationery,South,7,379,2653,1396
+ORD-10212,2025-08-05,Notebook Pack,Stationery,North,4,359,1436,798
+ORD-10213,2025-08-05,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10214,2025-08-05,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10215,2025-08-05,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10216,2025-08-06,Running Shoes,Fashion,South,3,3134,9402,5443
+ORD-10217,2025-08-08,Gel Pen Set,Stationery,North,3,237,711,314
+ORD-10218,2025-08-08,Wireless Earbuds,Electronics,South,3,2499,7497,4498
+ORD-10219,2025-08-09,Backpack,Fashion,West,1,1799,1799,935
+ORD-10220,2025-08-10,Gel Pen Set,Stationery,East,2,224,448,209
+ORD-10221,2025-08-11,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10222,2025-08-12,Gel Pen Set,Stationery,West,8,237,1896,837
+ORD-10223,2025-08-14,Notebook Pack,Stationery,North,8,379,3032,1596
+ORD-10224,2025-08-15,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10225,2025-08-17,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10226,2025-08-17,Running Shoes,Fashion,West,5,3299,16495,9072
+ORD-10227,2025-08-19,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10228,2025-08-20,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10229,2025-08-20,Backpack,Fashion,East,1,1799,1799,935
+ORD-10230,2025-08-20,Water Purifier,Home & Kitchen,North,1,11699,11699,9099
+ORD-10231,2025-08-20,Smartphone,Electronics,North,1,18999,18999,14819
+ORD-10232,2025-08-21,Backpack,Fashion,South,2,1619,3238,1871
+ORD-10233,2025-08-24,Water Purifier,Home & Kitchen,East,2,11699,23398,18199
+ORD-10234,2025-08-25,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10235,2025-08-25,Running Shoes,Fashion,North,2,3134,6268,3629
+ORD-10236,2025-08-28,Gel Pen Set,Stationery,South,8,249,1992,837
+ORD-10237,2025-08-29,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10238,2025-08-29,Gel Pen Set,Stationery,South,2,237,474,209
+ORD-10239,2025-08-29,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10240,2025-08-30,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10241,2025-08-31,Backpack,Fashion,West,3,1799,5397,2806
+ORD-10242,2025-08-31,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10243,2025-09-01,Wireless Earbuds,Electronics,East,1,2249,2249,1499
+ORD-10244,2025-09-03,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10245,2025-09-03,Water Purifier,Home & Kitchen,South,2,11699,23398,18199
+ORD-10246,2025-09-04,Smartwatch,Electronics,West,2,5699,11398,7799
+ORD-10247,2025-09-07,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10248,2025-09-08,Wireless Earbuds,Electronics,East,1,2499,2499,1499
+ORD-10249,2025-09-08,Wireless Earbuds,Electronics,South,5,2249,11245,7497
+ORD-10250,2025-09-10,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10251,2025-09-11,Water Purifier,Home & Kitchen,North,2,12349,24698,18199
+ORD-10252,2025-09-11,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10253,2025-09-11,Wireless Earbuds,Electronics,North,2,2249,4498,2999
+ORD-10254,2025-09-12,Gel Pen Set,Stationery,East,6,224,1344,627
+ORD-10255,2025-09-13,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10256,2025-09-14,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10257,2025-09-14,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10258,2025-09-15,Gel Pen Set,Stationery,South,6,237,1422,627
+ORD-10259,2025-09-16,Smartwatch,Electronics,East,2,5699,11398,7799
+ORD-10260,2025-09-16,Mixer Grinder,Home & Kitchen,North,4,3499,13996,9237
+ORD-10261,2025-09-19,Notebook Pack,Stationery,South,6,399,2394,1197
+ORD-10262,2025-09-19,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10263,2025-09-19,Mixer Grinder,Home & Kitchen,South,5,3499,17495,11547
+ORD-10264,2025-09-19,Laptop,Electronics,East,2,47699,95398,86918
+ORD-10265,2025-09-21,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10266,2025-09-23,Backpack,Fashion,East,3,1709,5127,2806
+ORD-10267,2025-09-25,Notebook Pack,Stationery,South,6,399,2394,1197
+ORD-10268,2025-09-25,Notebook Pack,Stationery,West,6,359,2154,1197
+ORD-10269,2025-09-25,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10270,2025-09-27,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10271,2025-09-28,Laptop,Electronics,East,1,50349,50349,43459
+ORD-10272,2025-09-28,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10273,2025-09-30,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10274,2025-10-01,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10275,2025-10-02,Gel Pen Set,Stationery,West,8,224,1792,837
+ORD-10276,2025-10-03,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10277,2025-10-03,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10278,2025-10-03,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10279,2025-10-03,Backpack,Fashion,East,1,1709,1709,935
+ORD-10280,2025-10-04,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10281,2025-10-04,Notebook Pack,Stationery,North,3,379,1137,598
+ORD-10282,2025-10-06,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10283,2025-10-07,Backpack,Fashion,South,3,1799,5397,2806
+ORD-10284,2025-10-08,Running Shoes,Fashion,North,4,3134,12536,7258
+ORD-10285,2025-10-09,Notebook Pack,Stationery,North,7,379,2653,1396
+ORD-10286,2025-10-09,Mixer Grinder,Home & Kitchen,West,4,3149,12596,9237
+ORD-10287,2025-10-10,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10288,2025-10-10,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10289,2025-10-10,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10290,2025-10-11,Mixer Grinder,Home & Kitchen,West,2,3324,6648,4619
+ORD-10291,2025-10-11,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10292,2025-10-12,Running Shoes,Fashion,East,3,3299,9897,5443
+ORD-10293,2025-10-12,Backpack,Fashion,South,1,1799,1799,935
+ORD-10294,2025-10-13,Gel Pen Set,Stationery,East,6,249,1494,627
+ORD-10295,2025-10-14,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10296,2025-10-14,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10297,2025-10-14,Gel Pen Set,Stationery,West,5,224,1120,523
+ORD-10298,2025-10-15,Backpack,Fashion,South,5,1619,8095,4677
+ORD-10299,2025-10-15,Air Fryer,Home & Kitchen,West,2,6499,12998,8839
+ORD-10300,2025-10-16,Wireless Earbuds,Electronics,West,4,2249,8996,5998
+ORD-10301,2025-10-16,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10302,2025-10-17,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10303,2025-10-18,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10304,2025-10-20,Backpack,Fashion,West,2,1619,3238,1871
+ORD-10305,2025-10-20,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10306,2025-10-22,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10307,2025-10-22,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10308,2025-10-22,Smartwatch,Electronics,South,1,5399,5399,3899
+ORD-10309,2025-10-24,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10310,2025-10-24,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10311,2025-10-24,Smartphone,Electronics,South,1,18049,18049,14819
+ORD-10312,2025-10-25,Notebook Pack,Stationery,North,2,359,718,399
+ORD-10313,2025-10-26,Gel Pen Set,Stationery,South,7,249,1743,732
+ORD-10314,2025-10-26,Mixer Grinder,Home & Kitchen,South,3,3499,10497,6928
+ORD-10315,2025-10-26,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10316,2025-10-26,Running Shoes,Fashion,South,4,3299,13196,7258
+ORD-10317,2025-10-27,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10318,2025-10-27,Air Fryer,Home & Kitchen,North,1,6174,6174,4419
+ORD-10319,2025-10-27,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10320,2025-10-27,Wireless Earbuds,Electronics,South,4,2499,9996,5998
+ORD-10321,2025-10-30,Notebook Pack,Stationery,South,7,359,2513,1396
+ORD-10322,2025-10-30,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10323,2025-10-31,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10324,2025-10-31,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10325,2025-11-02,Sunglasses,Fashion,South,3,1349,4047,2024
+ORD-10326,2025-11-02,Mixer Grinder,Home & Kitchen,West,1,3499,3499,2309
+ORD-10327,2025-11-02,Mixer Grinder,Home & Kitchen,North,2,3324,6648,4619
+ORD-10328,2025-11-03,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10329,2025-11-03,Notebook Pack,Stationery,West,6,399,2394,1197
+ORD-10330,2025-11-03,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10331,2025-11-03,Backpack,Fashion,East,5,1799,8995,4677
+ORD-10332,2025-11-04,Notebook Pack,Stationery,South,5,379,1895,998
+ORD-10333,2025-11-04,Notebook Pack,Stationery,South,3,379,1137,598
+ORD-10334,2025-11-05,Wireless Earbuds,Electronics,South,1,2499,2499,1499
+ORD-10335,2025-11-06,Gel Pen Set,Stationery,North,6,237,1422,627
+ORD-10336,2025-11-06,Backpack,Fashion,East,5,1619,8095,4677
+ORD-10337,2025-11-07,Mixer Grinder,Home & Kitchen,North,1,3499,3499,2309
+ORD-10338,2025-11-07,Running Shoes,Fashion,North,2,3299,6598,3629
+ORD-10339,2025-11-08,Mixer Grinder,Home & Kitchen,North,1,3149,3149,2309
+ORD-10340,2025-11-10,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10341,2025-11-10,Sunglasses,Fashion,South,3,1499,4497,2024
+ORD-10342,2025-11-10,Notebook Pack,Stationery,South,3,399,1197,598
+ORD-10343,2025-11-11,Notebook Pack,Stationery,North,5,379,1895,998
+ORD-10344,2025-11-11,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10345,2025-11-13,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10346,2025-11-13,Notebook Pack,Stationery,West,3,379,1137,598
+ORD-10347,2025-11-14,Mixer Grinder,Home & Kitchen,East,2,3324,6648,4619
+ORD-10348,2025-11-14,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10349,2025-11-15,Wireless Earbuds,Electronics,West,2,2374,4748,2999
+ORD-10350,2025-11-16,Air Fryer,Home & Kitchen,East,2,6174,12348,8839
+ORD-10351,2025-11-16,Mixer Grinder,Home & Kitchen,West,2,3324,6648,4619
+ORD-10352,2025-11-17,Smartphone,Electronics,South,1,18049,18049,14819
+ORD-10353,2025-11-17,Gel Pen Set,Stationery,North,8,249,1992,837
+ORD-10354,2025-11-17,Wireless Earbuds,Electronics,North,4,2374,9496,5998
+ORD-10355,2025-11-18,Notebook Pack,Stationery,North,4,379,1516,798
+ORD-10356,2025-11-18,Smartwatch,Electronics,East,2,5999,11998,7799
+ORD-10357,2025-11-19,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10358,2025-11-20,Air Fryer,Home & Kitchen,South,1,6174,6174,4419
+ORD-10359,2025-11-20,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10360,2025-11-20,Mixer Grinder,Home & Kitchen,South,4,3499,13996,9237
+ORD-10361,2025-11-21,Wireless Earbuds,Electronics,North,3,2499,7497,4498
+ORD-10362,2025-11-21,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10363,2025-11-21,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10364,2025-11-21,Notebook Pack,Stationery,South,5,359,1795,998
+ORD-10365,2025-11-22,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10366,2025-11-23,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10367,2025-11-25,Gel Pen Set,Stationery,South,6,249,1494,627
+ORD-10368,2025-11-25,Gel Pen Set,Stationery,North,7,237,1659,732
+ORD-10369,2025-11-26,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10370,2025-11-26,Gel Pen Set,Stationery,South,2,237,474,209
+ORD-10371,2025-11-26,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10372,2025-11-27,Mixer Grinder,Home & Kitchen,East,4,3324,13296,9237
+ORD-10373,2025-11-27,Gel Pen Set,Stationery,South,5,249,1245,523
+ORD-10374,2025-11-27,Gel Pen Set,Stationery,West,6,249,1494,627
+ORD-10375,2025-11-28,Mixer Grinder,Home & Kitchen,North,3,3149,9447,6928
+ORD-10376,2025-11-28,Gel Pen Set,Stationery,West,7,249,1743,732
+ORD-10377,2025-11-28,Notebook Pack,Stationery,South,5,399,1995,998
+ORD-10378,2025-11-29,Sunglasses,Fashion,South,5,1349,6745,3373
+ORD-10379,2025-12-02,Wireless Earbuds,Electronics,East,5,2499,12495,7497
+ORD-10380,2025-12-02,Notebook Pack,Stationery,West,6,399,2394,1197
+ORD-10381,2025-12-04,Sunglasses,Fashion,North,4,1499,5996,2698
+ORD-10382,2025-12-04,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10383,2025-12-06,Gel Pen Set,Stationery,West,7,237,1659,732
+ORD-10384,2025-12-08,Backpack,Fashion,East,1,1619,1619,935
+ORD-10385,2025-12-09,Running Shoes,Fashion,West,5,3299,16495,9072
+ORD-10386,2025-12-09,Gel Pen Set,Stationery,West,2,224,448,209
+ORD-10387,2025-12-10,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10388,2025-12-12,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10389,2025-12-12,Sunglasses,Fashion,West,1,1424,1424,675
+ORD-10390,2025-12-12,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10391,2025-12-13,Running Shoes,Fashion,North,5,3134,15670,9072
+ORD-10392,2025-12-13,Gel Pen Set,Stationery,South,7,249,1743,732
+ORD-10393,2025-12-13,Sunglasses,Fashion,South,3,1499,4497,2024
+ORD-10394,2025-12-14,Running Shoes,Fashion,West,2,3299,6598,3629
+ORD-10395,2025-12-14,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10396,2025-12-14,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10397,2025-12-16,Running Shoes,Fashion,West,5,3134,15670,9072
+ORD-10398,2025-12-16,Sunglasses,Fashion,South,3,1349,4047,2024
+ORD-10399,2025-12-17,Wireless Earbuds,Electronics,South,1,2499,2499,1499
+ORD-10400,2025-12-17,Water Purifier,Home & Kitchen,East,1,12999,12999,9099
+ORD-10401,2025-12-17,Backpack,Fashion,South,5,1709,8545,4677
+ORD-10402,2025-12-17,Water Purifier,Home & Kitchen,East,2,12999,25998,18199
+ORD-10403,2025-12-18,Air Fryer,Home & Kitchen,South,2,5849,11698,8839
+ORD-10404,2025-12-18,Notebook Pack,Stationery,South,3,399,1197,598
+ORD-10405,2025-12-21,Running Shoes,Fashion,West,4,3299,13196,7258
+ORD-10406,2025-12-21,Backpack,Fashion,North,5,1709,8545,4677
+ORD-10407,2025-12-23,Notebook Pack,Stationery,West,6,379,2274,1197
+ORD-10408,2025-12-23,Mixer Grinder,Home & Kitchen,South,1,3499,3499,2309
+ORD-10409,2025-12-24,Gel Pen Set,Stationery,East,3,249,747,314
+ORD-10410,2025-12-24,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10411,2025-12-25,Smartwatch,Electronics,East,1,5999,5999,3899
+ORD-10412,2025-12-25,Sunglasses,Fashion,South,5,1424,7120,3373
+ORD-10413,2025-12-25,Sunglasses,Fashion,North,2,1499,2998,1349
+ORD-10414,2025-12-25,Mixer Grinder,Home & Kitchen,North,1,3149,3149,2309
+ORD-10415,2025-12-26,Smartphone,Electronics,East,2,17099,34198,29638
+ORD-10416,2025-12-27,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10417,2025-12-28,Running Shoes,Fashion,East,3,2969,8907,5443
+ORD-10418,2025-12-28,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10419,2025-12-30,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10420,2025-12-30,Air Fryer,Home & Kitchen,West,1,6174,6174,4419
+ORD-10421,2025-12-30,Mixer Grinder,Home & Kitchen,East,3,3499,10497,6928
+ORD-10422,2025-12-31,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10423,2025-12-31,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10424,2026-01-01,Running Shoes,Fashion,West,3,3134,9402,5443
+ORD-10425,2026-01-01,Sunglasses,Fashion,North,1,1499,1499,675
+ORD-10426,2026-01-02,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10427,2026-01-02,Gel Pen Set,Stationery,South,3,224,672,314
+ORD-10428,2026-01-02,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10429,2026-01-03,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10430,2026-01-04,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10431,2026-01-04,Mixer Grinder,Home & Kitchen,South,2,3499,6998,4619
+ORD-10432,2026-01-05,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10433,2026-01-09,Backpack,Fashion,East,3,1799,5397,2806
+ORD-10434,2026-01-09,Smartwatch,Electronics,South,1,5999,5999,3899
+ORD-10435,2026-01-10,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10436,2026-01-12,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10437,2026-01-12,Backpack,Fashion,North,1,1619,1619,935
+ORD-10438,2026-01-13,Backpack,Fashion,East,4,1619,6476,3742
+ORD-10439,2026-01-13,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10440,2026-01-14,Water Purifier,Home & Kitchen,East,2,12999,25998,18199
+ORD-10441,2026-01-15,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10442,2026-01-18,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10443,2026-01-18,Sunglasses,Fashion,East,2,1499,2998,1349
+ORD-10444,2026-01-19,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10445,2026-01-19,Wireless Earbuds,Electronics,North,4,2499,9996,5998
+ORD-10446,2026-01-20,Smartphone,Electronics,East,1,18999,18999,14819
+ORD-10447,2026-01-23,Sunglasses,Fashion,East,2,1499,2998,1349
+ORD-10448,2026-01-25,Notebook Pack,Stationery,West,7,359,2513,1396
+ORD-10449,2026-01-25,Air Fryer,Home & Kitchen,West,2,6499,12998,8839
+ORD-10450,2026-01-27,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10451,2026-01-28,Running Shoes,Fashion,North,5,3134,15670,9072
+ORD-10452,2026-01-28,Gel Pen Set,Stationery,South,5,249,1245,523
+ORD-10453,2026-01-29,Sunglasses,Fashion,West,3,1499,4497,2024
+ORD-10454,2026-01-30,Air Fryer,Home & Kitchen,East,2,5849,11698,8839
+ORD-10455,2026-01-31,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10456,2026-02-01,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10457,2026-02-02,Notebook Pack,Stationery,North,5,399,1995,998
+ORD-10458,2026-02-02,Running Shoes,Fashion,West,3,3134,9402,5443
+ORD-10459,2026-02-04,Gel Pen Set,Stationery,West,3,224,672,314
+ORD-10460,2026-02-05,Mixer Grinder,Home & Kitchen,South,3,3324,9972,6928
+ORD-10461,2026-02-05,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10462,2026-02-05,Sunglasses,Fashion,South,5,1424,7120,3373
+ORD-10463,2026-02-07,Notebook Pack,Stationery,South,4,379,1516,798
+ORD-10464,2026-02-08,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10465,2026-02-08,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10466,2026-02-08,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10467,2026-02-10,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10468,2026-02-10,Sunglasses,Fashion,South,1,1349,1349,675
+ORD-10469,2026-02-12,Running Shoes,Fashion,North,4,2969,11876,7258
+ORD-10470,2026-02-12,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10471,2026-02-13,Wireless Earbuds,Electronics,South,5,2499,12495,7497
+ORD-10472,2026-02-13,Notebook Pack,Stationery,North,4,379,1516,798
+ORD-10473,2026-02-15,Notebook Pack,Stationery,North,6,379,2274,1197
+ORD-10474,2026-02-15,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10475,2026-02-15,Mixer Grinder,Home & Kitchen,West,1,3324,3324,2309
+ORD-10476,2026-02-16,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10477,2026-02-18,Air Fryer,Home & Kitchen,South,1,6174,6174,4419
+ORD-10478,2026-02-18,Notebook Pack,Stationery,South,4,399,1596,798
+ORD-10479,2026-02-19,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10480,2026-02-20,Running Shoes,Fashion,North,5,3299,16495,9072
+ORD-10481,2026-02-21,Wireless Earbuds,Electronics,West,1,2249,2249,1499
+ORD-10482,2026-02-22,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10483,2026-02-22,Notebook Pack,Stationery,East,3,379,1137,598
+ORD-10484,2026-02-22,Running Shoes,Fashion,East,3,3299,9897,5443
+ORD-10485,2026-02-23,Water Purifier,Home & Kitchen,North,1,12999,12999,9099
+ORD-10486,2026-02-24,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10487,2026-02-24,Notebook Pack,Stationery,South,5,399,1995,998
+ORD-10488,2026-02-25,Running Shoes,Fashion,West,1,3299,3299,1814
+ORD-10489,2026-02-26,Notebook Pack,Stationery,East,2,399,798,399
+ORD-10490,2026-02-27,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10491,2026-02-27,Backpack,Fashion,West,3,1799,5397,2806
+ORD-10492,2026-02-27,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10493,2026-02-28,Sunglasses,Fashion,East,1,1499,1499,675
+ORD-10494,2026-03-01,Mixer Grinder,Home & Kitchen,North,3,3324,9972,6928
+ORD-10495,2026-03-02,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10496,2026-03-03,Mixer Grinder,Home & Kitchen,North,1,3499,3499,2309
+ORD-10497,2026-03-03,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10498,2026-03-03,Notebook Pack,Stationery,West,7,379,2653,1396
+ORD-10499,2026-03-04,Notebook Pack,Stationery,South,3,399,1197,598
+ORD-10500,2026-03-04,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10501,2026-03-05,Mixer Grinder,Home & Kitchen,West,1,3149,3149,2309
+ORD-10502,2026-03-05,Mixer Grinder,Home & Kitchen,North,1,3499,3499,2309
+ORD-10503,2026-03-07,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10504,2026-03-07,Air Fryer,Home & Kitchen,West,1,5849,5849,4419
+ORD-10505,2026-03-09,Wireless Earbuds,Electronics,North,4,2499,9996,5998
+ORD-10506,2026-03-09,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10507,2026-03-11,Wireless Earbuds,Electronics,South,3,2374,7122,4498
+ORD-10508,2026-03-11,Gel Pen Set,Stationery,West,4,237,948,418
+ORD-10509,2026-03-12,Notebook Pack,Stationery,East,7,359,2513,1396
+ORD-10510,2026-03-13,Wireless Earbuds,Electronics,East,1,2249,2249,1499
+ORD-10511,2026-03-14,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10512,2026-03-17,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10513,2026-03-19,Gel Pen Set,Stationery,West,3,237,711,314
+ORD-10514,2026-03-20,Notebook Pack,Stationery,North,6,379,2274,1197
+ORD-10515,2026-03-21,Laptop,Electronics,West,2,47699,95398,86918
+ORD-10516,2026-03-21,Gel Pen Set,Stationery,South,8,237,1896,837
+ORD-10517,2026-03-21,Wireless Earbuds,Electronics,East,2,2374,4748,2999
+ORD-10518,2026-03-22,Smartwatch,Electronics,West,2,5399,10798,7799
+ORD-10519,2026-03-23,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10520,2026-03-25,Gel Pen Set,Stationery,East,2,249,498,209
+ORD-10521,2026-03-25,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10522,2026-03-27,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10523,2026-03-27,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10524,2026-03-27,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10525,2026-03-28,Notebook Pack,Stationery,East,2,379,758,399
+ORD-10526,2026-03-28,Running Shoes,Fashion,West,4,2969,11876,7258
+ORD-10527,2026-03-29,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10528,2026-03-29,Wireless Earbuds,Electronics,West,5,2374,11870,7497
+ORD-10529,2026-03-30,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10530,2026-03-31,Mixer Grinder,Home & Kitchen,West,5,3324,16620,11547
+ORD-10531,2026-03-31,Running Shoes,Fashion,South,4,3134,12536,7258
+ORD-10532,2026-03-31,Notebook Pack,Stationery,South,7,379,2653,1396
+ORD-10533,2026-03-31,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10534,2026-04-01,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10535,2026-04-03,Sunglasses,Fashion,South,3,1499,4497,2024
+ORD-10536,2026-04-06,Smartwatch,Electronics,South,1,5699,5699,3899
+ORD-10537,2026-04-06,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10538,2026-04-06,Wireless Earbuds,Electronics,South,3,2374,7122,4498
+ORD-10539,2026-04-08,Laptop,Electronics,North,1,50349,50349,43459
+ORD-10540,2026-04-10,Gel Pen Set,Stationery,South,2,249,498,209
+ORD-10541,2026-04-10,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10542,2026-04-12,Notebook Pack,Stationery,West,4,379,1516,798
+ORD-10543,2026-04-12,Notebook Pack,Stationery,South,2,379,758,399
+ORD-10544,2026-04-12,Smartwatch,Electronics,North,1,5399,5399,3899
+ORD-10545,2026-04-13,Gel Pen Set,Stationery,East,8,237,1896,837
+ORD-10546,2026-04-13,Gel Pen Set,Stationery,South,5,224,1120,523
+ORD-10547,2026-04-15,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10548,2026-04-16,Running Shoes,Fashion,West,5,2969,14845,9072
+ORD-10549,2026-04-18,Wireless Earbuds,Electronics,North,4,2374,9496,5998
+ORD-10550,2026-04-18,Wireless Earbuds,Electronics,South,5,2374,11870,7497
+ORD-10551,2026-04-19,Air Fryer,Home & Kitchen,East,2,6174,12348,8839
+ORD-10552,2026-04-20,Sunglasses,Fashion,West,4,1499,5996,2698
+ORD-10553,2026-04-22,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10554,2026-04-22,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10555,2026-04-22,Gel Pen Set,Stationery,East,4,249,996,418
+ORD-10556,2026-04-23,Backpack,Fashion,South,2,1799,3598,1871
+ORD-10557,2026-04-23,Wireless Earbuds,Electronics,East,2,2249,4498,2999
+ORD-10558,2026-04-23,Air Fryer,Home & Kitchen,South,2,6174,12348,8839
+ORD-10559,2026-04-24,Sunglasses,Fashion,North,2,1349,2698,1349
+ORD-10560,2026-04-24,Notebook Pack,Stationery,North,6,399,2394,1197
+ORD-10561,2026-04-25,Laptop,Electronics,North,2,47699,95398,86918
+ORD-10562,2026-04-26,Smartwatch,Electronics,East,1,5399,5399,3899
+ORD-10563,2026-04-26,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10564,2026-04-26,Notebook Pack,Stationery,North,3,359,1077,598
+ORD-10565,2026-04-27,Gel Pen Set,Stationery,North,4,249,996,418
+ORD-10566,2026-04-27,Water Purifier,Home & Kitchen,South,1,12349,12349,9099
+ORD-10567,2026-04-28,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10568,2026-04-29,Air Fryer,Home & Kitchen,West,1,6174,6174,4419
+ORD-10569,2026-05-01,Gel Pen Set,Stationery,South,7,237,1659,732
+ORD-10570,2026-05-01,Backpack,Fashion,West,1,1799,1799,935
+ORD-10571,2026-05-01,Backpack,Fashion,East,2,1709,3418,1871
+ORD-10572,2026-05-02,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10573,2026-05-03,Laptop,Electronics,South,2,52999,105998,86918
+ORD-10574,2026-05-03,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10575,2026-05-03,Backpack,Fashion,East,5,1619,8095,4677
+ORD-10576,2026-05-04,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10577,2026-05-04,Notebook Pack,Stationery,North,8,399,3192,1596
+ORD-10578,2026-05-05,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10579,2026-05-06,Running Shoes,Fashion,East,3,3299,9897,5443
+ORD-10580,2026-05-07,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10581,2026-05-10,Backpack,Fashion,West,1,1799,1799,935
+ORD-10582,2026-05-11,Smartwatch,Electronics,West,1,5399,5399,3899
+ORD-10583,2026-05-12,Gel Pen Set,Stationery,North,3,237,711,314
+ORD-10584,2026-05-12,Notebook Pack,Stationery,South,7,399,2793,1396
+ORD-10585,2026-05-14,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10586,2026-05-14,Backpack,Fashion,North,5,1709,8545,4677
+ORD-10587,2026-05-15,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10588,2026-05-17,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10589,2026-05-17,Running Shoes,Fashion,East,4,3134,12536,7258
+ORD-10590,2026-05-21,Wireless Earbuds,Electronics,East,4,2374,9496,5998
+ORD-10591,2026-05-21,Notebook Pack,Stationery,North,3,359,1077,598
+ORD-10592,2026-05-21,Air Fryer,Home & Kitchen,North,1,5849,5849,4419
+ORD-10593,2026-05-24,Smartphone,Electronics,East,1,18049,18049,14819
+ORD-10594,2026-05-25,Sunglasses,Fashion,West,4,1424,5696,2698
+ORD-10595,2026-05-25,Notebook Pack,Stationery,West,2,359,718,399
+ORD-10596,2026-05-26,Notebook Pack,Stationery,West,6,399,2394,1197
+ORD-10597,2026-05-26,Backpack,Fashion,West,2,1709,3418,1871
+ORD-10598,2026-05-27,Air Fryer,Home & Kitchen,West,1,6174,6174,4419
+ORD-10599,2026-05-28,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10600,2026-05-28,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10601,2026-05-28,Backpack,Fashion,East,1,1619,1619,935
+ORD-10602,2026-05-29,Water Purifier,Home & Kitchen,East,1,12349,12349,9099
+ORD-10603,2026-05-29,Notebook Pack,Stationery,West,2,399,798,399
+ORD-10604,2026-05-29,Gel Pen Set,Stationery,West,3,249,747,314
+ORD-10605,2026-05-30,Running Shoes,Fashion,South,3,3134,9402,5443
+ORD-10606,2026-05-31,Water Purifier,Home & Kitchen,North,2,12999,25998,18199
+ORD-10607,2026-05-31,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10608,2026-06-01,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10609,2026-06-01,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10610,2026-06-02,Wireless Earbuds,Electronics,West,4,2499,9996,5998
+ORD-10611,2026-06-02,Gel Pen Set,Stationery,South,4,249,996,418
+ORD-10612,2026-06-03,Sunglasses,Fashion,East,4,1424,5696,2698
+ORD-10613,2026-06-03,Mixer Grinder,Home & Kitchen,South,2,3499,6998,4619
+ORD-10614,2026-06-04,Smartwatch,Electronics,West,2,5399,10798,7799
+ORD-10615,2026-06-04,Air Fryer,Home & Kitchen,North,1,6499,6499,4419
+ORD-10616,2026-06-04,Notebook Pack,Stationery,East,7,399,2793,1396
+ORD-10617,2026-06-05,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10618,2026-06-05,Notebook Pack,Stationery,East,3,379,1137,598
+ORD-10619,2026-06-05,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10620,2026-06-05,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10621,2026-06-07,Running Shoes,Fashion,North,3,2969,8907,5443
+ORD-10622,2026-06-08,Notebook Pack,Stationery,West,4,359,1436,798
+ORD-10623,2026-06-09,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10624,2026-06-09,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10625,2026-06-14,Wireless Earbuds,Electronics,West,4,2499,9996,5998
+ORD-10626,2026-06-15,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10627,2026-06-17,Mixer Grinder,Home & Kitchen,South,1,3499,3499,2309
+ORD-10628,2026-06-18,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10629,2026-06-20,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10630,2026-06-21,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10631,2026-06-21,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10632,2026-06-22,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10633,2026-06-23,Running Shoes,Fashion,East,1,3299,3299,1814
+ORD-10634,2026-06-23,Gel Pen Set,Stationery,South,5,249,1245,523
+ORD-10635,2026-06-24,Backpack,Fashion,South,2,1799,3598,1871
+ORD-10636,2026-06-24,Running Shoes,Fashion,West,4,3299,13196,7258
+ORD-10637,2026-06-24,Mixer Grinder,Home & Kitchen,South,3,3499,10497,6928
+ORD-10638,2026-06-25,Gel Pen Set,Stationery,West,4,249,996,418
+ORD-10639,2026-06-25,Gel Pen Set,Stationery,West,7,224,1568,732
+ORD-10640,2026-06-26,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10641,2026-06-27,Wireless Earbuds,Electronics,East,5,2499,12495,7497
+ORD-10642,2026-06-28,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10643,2026-06-28,Running Shoes,Fashion,North,5,3299,16495,9072
+ORD-10644,2026-06-28,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10645,2026-06-28,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10646,2026-06-28,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10647,2026-06-30,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10648,2026-06-30,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10649,2026-07-01,Wireless Earbuds,Electronics,South,3,2249,6747,4498
+ORD-10650,2026-07-02,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10651,2026-07-02,Gel Pen Set,Stationery,West,6,249,1494,627
+ORD-10652,2026-07-02,Wireless Earbuds,Electronics,North,2,2249,4498,2999
+ORD-10653,2026-07-02,Notebook Pack,Stationery,West,5,379,1895,998
+ORD-10654,2026-07-03,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10655,2026-07-06,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10656,2026-07-06,Notebook Pack,Stationery,West,3,399,1197,598
+ORD-10657,2026-07-06,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10658,2026-07-06,Sunglasses,Fashion,South,1,1349,1349,675
+ORD-10659,2026-07-07,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10660,2026-07-08,Smartphone,Electronics,East,2,18049,36098,29638
+ORD-10661,2026-07-09,Wireless Earbuds,Electronics,North,4,2499,9996,5998
+ORD-10662,2026-07-11,Backpack,Fashion,South,2,1799,3598,1871
+ORD-10663,2026-07-11,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10664,2026-07-13,Backpack,Fashion,West,3,1799,5397,2806
+ORD-10665,2026-07-14,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10666,2026-07-16,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10667,2026-07-19,Notebook Pack,Stationery,South,4,379,1516,798
+ORD-10668,2026-07-20,Smartwatch,Electronics,North,1,5999,5999,3899
+ORD-10669,2026-07-21,Gel Pen Set,Stationery,North,8,249,1992,837
+ORD-10670,2026-07-21,Air Fryer,Home & Kitchen,South,1,5849,5849,4419
+ORD-10671,2026-07-21,Sunglasses,Fashion,South,4,1499,5996,2698
+ORD-10672,2026-07-23,Wireless Earbuds,Electronics,North,2,2499,4998,2999
+ORD-10673,2026-07-23,Smartphone,Electronics,North,1,18999,18999,14819
+ORD-10674,2026-07-23,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10675,2026-07-24,Notebook Pack,Stationery,East,5,399,1995,998
+ORD-10676,2026-07-26,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10677,2026-07-26,Notebook Pack,Stationery,West,5,359,1795,998
+ORD-10678,2026-07-26,Wireless Earbuds,Electronics,East,3,2249,6747,4498
+ORD-10679,2026-07-26,Gel Pen Set,Stationery,West,6,249,1494,627
+ORD-10680,2026-07-27,Backpack,Fashion,North,1,1799,1799,935
+ORD-10681,2026-07-30,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10682,2026-07-31,Smartphone,Electronics,East,1,17099,17099,14819
+ORD-10683,2026-07-31,Notebook Pack,Stationery,West,4,379,1516,798
+ORD-10684,2026-07-31,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10685,2026-07-31,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10686,2026-08-02,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10687,2026-08-02,Backpack,Fashion,East,4,1799,7196,3742
+ORD-10688,2026-08-03,Mixer Grinder,Home & Kitchen,West,3,3499,10497,6928
+ORD-10689,2026-08-03,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10690,2026-08-03,Smartphone,Electronics,North,2,17099,34198,29638
+ORD-10691,2026-08-03,Sunglasses,Fashion,East,2,1424,2848,1349
+ORD-10692,2026-08-04,Gel Pen Set,Stationery,South,8,237,1896,837
+ORD-10693,2026-08-05,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10694,2026-08-05,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10695,2026-08-06,Wireless Earbuds,Electronics,West,2,2499,4998,2999
+ORD-10696,2026-08-07,Laptop,Electronics,North,2,47699,95398,86918
+ORD-10697,2026-08-07,Running Shoes,Fashion,North,2,3299,6598,3629
+ORD-10698,2026-08-09,Sunglasses,Fashion,West,3,1499,4497,2024
+ORD-10699,2026-08-09,Running Shoes,Fashion,West,1,2969,2969,1814
+ORD-10700,2026-08-10,Running Shoes,Fashion,North,5,3299,16495,9072
+ORD-10701,2026-08-10,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10702,2026-08-11,Air Fryer,Home & Kitchen,South,2,5849,11698,8839
+ORD-10703,2026-08-13,Gel Pen Set,Stationery,South,6,237,1422,627
+ORD-10704,2026-08-13,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10705,2026-08-13,Running Shoes,Fashion,North,2,2969,5938,3629
+ORD-10706,2026-08-14,Notebook Pack,Stationery,North,7,379,2653,1396
+ORD-10707,2026-08-15,Water Purifier,Home & Kitchen,North,2,12999,25998,18199
+ORD-10708,2026-08-15,Wireless Earbuds,Electronics,West,3,2499,7497,4498
+ORD-10709,2026-08-16,Backpack,Fashion,East,1,1709,1709,935
+ORD-10710,2026-08-16,Sunglasses,Fashion,North,3,1499,4497,2024
+ORD-10711,2026-08-17,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10712,2026-08-17,Notebook Pack,Stationery,West,2,399,798,399
+ORD-10713,2026-08-17,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10714,2026-08-19,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10715,2026-08-19,Sunglasses,Fashion,West,2,1424,2848,1349
+ORD-10716,2026-08-19,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10717,2026-08-19,Air Fryer,Home & Kitchen,North,1,6499,6499,4419
+ORD-10718,2026-08-21,Gel Pen Set,Stationery,North,6,224,1344,627
+ORD-10719,2026-08-22,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10720,2026-08-24,Wireless Earbuds,Electronics,West,4,2249,8996,5998
+ORD-10721,2026-08-25,Notebook Pack,Stationery,South,3,359,1077,598
+ORD-10722,2026-08-25,Sunglasses,Fashion,South,5,1349,6745,3373
+ORD-10723,2026-08-26,Mixer Grinder,Home & Kitchen,West,1,3499,3499,2309
+ORD-10724,2026-08-26,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10725,2026-08-27,Smartphone,Electronics,North,1,18999,18999,14819
+ORD-10726,2026-08-28,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10727,2026-08-28,Mixer Grinder,Home & Kitchen,South,1,3149,3149,2309
+ORD-10728,2026-08-29,Gel Pen Set,Stationery,North,3,249,747,314
+ORD-10729,2026-08-30,Smartwatch,Electronics,South,2,5999,11998,7799
+ORD-10730,2026-09-02,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10731,2026-09-03,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10732,2026-09-05,Air Fryer,Home & Kitchen,South,1,6174,6174,4419
+ORD-10733,2026-09-06,Backpack,Fashion,South,3,1799,5397,2806
+ORD-10734,2026-09-06,Mixer Grinder,Home & Kitchen,South,5,3499,17495,11547
+ORD-10735,2026-09-08,Sunglasses,Fashion,East,2,1499,2998,1349
+ORD-10736,2026-09-09,Notebook Pack,Stationery,South,4,379,1516,798
+ORD-10737,2026-09-10,Backpack,Fashion,East,1,1709,1709,935
+ORD-10738,2026-09-10,Wireless Earbuds,Electronics,West,3,2374,7122,4498
+ORD-10739,2026-09-11,Sunglasses,Fashion,East,4,1499,5996,2698
+ORD-10740,2026-09-12,Mixer Grinder,Home & Kitchen,West,2,3499,6998,4619
+ORD-10741,2026-09-13,Gel Pen Set,Stationery,West,3,249,747,314
+ORD-10742,2026-09-14,Gel Pen Set,Stationery,North,5,249,1245,523
+ORD-10743,2026-09-14,Wireless Earbuds,Electronics,South,4,2374,9496,5998
+ORD-10744,2026-09-15,Smartwatch,Electronics,South,1,5699,5699,3899
+ORD-10745,2026-09-15,Gel Pen Set,Stationery,West,3,237,711,314
+ORD-10746,2026-09-15,Mixer Grinder,Home & Kitchen,North,3,3499,10497,6928
+ORD-10747,2026-09-17,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10748,2026-09-17,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10749,2026-09-18,Sunglasses,Fashion,North,4,1499,5996,2698
+ORD-10750,2026-09-18,Notebook Pack,Stationery,North,2,359,718,399
+ORD-10751,2026-09-19,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10752,2026-09-20,Gel Pen Set,Stationery,East,3,249,747,314
+ORD-10753,2026-09-20,Mixer Grinder,Home & Kitchen,South,4,3149,12596,9237
+ORD-10754,2026-09-21,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10755,2026-09-21,Gel Pen Set,Stationery,East,2,249,498,209
+ORD-10756,2026-09-22,Notebook Pack,Stationery,East,4,379,1516,798
+ORD-10757,2026-09-22,Laptop,Electronics,South,2,47699,95398,86918
+ORD-10758,2026-09-22,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10759,2026-09-23,Backpack,Fashion,West,3,1709,5127,2806
+ORD-10760,2026-09-23,Running Shoes,Fashion,North,1,3134,3134,1814
+ORD-10761,2026-09-24,Mixer Grinder,Home & Kitchen,South,3,3149,9447,6928
+ORD-10762,2026-09-24,Sunglasses,Fashion,North,1,1349,1349,675
+ORD-10763,2026-09-25,Running Shoes,Fashion,West,1,3134,3134,1814
+ORD-10764,2026-09-25,Notebook Pack,Stationery,North,5,399,1995,998
+ORD-10765,2026-09-25,Gel Pen Set,Stationery,West,3,249,747,314
+ORD-10766,2026-09-27,Backpack,Fashion,West,2,1799,3598,1871
+ORD-10767,2026-09-27,Running Shoes,Fashion,West,5,3299,16495,9072
+ORD-10768,2026-09-28,Wireless Earbuds,Electronics,North,3,2374,7122,4498
+ORD-10769,2026-09-28,Notebook Pack,Stationery,South,6,359,2154,1197
+ORD-10770,2026-09-28,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10771,2026-09-29,Smartwatch,Electronics,East,2,5999,11998,7799
+ORD-10772,2026-09-29,Wireless Earbuds,Electronics,West,1,2249,2249,1499
+ORD-10773,2026-10-02,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10774,2026-10-02,Running Shoes,Fashion,East,2,3134,6268,3629
+ORD-10775,2026-10-02,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10776,2026-10-03,Smartwatch,Electronics,North,1,5399,5399,3899
+ORD-10777,2026-10-03,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10778,2026-10-04,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10779,2026-10-04,Wireless Earbuds,Electronics,West,4,2249,8996,5998
+ORD-10780,2026-10-04,Sunglasses,Fashion,South,3,1349,4047,2024
+ORD-10781,2026-10-04,Smartphone,Electronics,West,1,17099,17099,14819
+ORD-10782,2026-10-07,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10783,2026-10-07,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10784,2026-10-08,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10785,2026-10-09,Sunglasses,Fashion,North,2,1424,2848,1349
+ORD-10786,2026-10-10,Sunglasses,Fashion,East,4,1499,5996,2698
+ORD-10787,2026-10-10,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10788,2026-10-10,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10789,2026-10-10,Notebook Pack,Stationery,East,8,359,2872,1596
+ORD-10790,2026-10-11,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10791,2026-10-11,Notebook Pack,Stationery,South,2,359,718,399
+ORD-10792,2026-10-12,Notebook Pack,Stationery,West,4,399,1596,798
+ORD-10793,2026-10-12,Notebook Pack,Stationery,West,5,399,1995,998
+ORD-10794,2026-10-12,Backpack,Fashion,North,4,1619,6476,3742
+ORD-10795,2026-10-12,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10796,2026-10-12,Backpack,Fashion,North,4,1799,7196,3742
+ORD-10797,2026-10-13,Wireless Earbuds,Electronics,East,2,2499,4998,2999
+ORD-10798,2026-10-14,Sunglasses,Fashion,South,2,1499,2998,1349
+ORD-10799,2026-10-15,Gel Pen Set,Stationery,South,2,249,498,209
+ORD-10800,2026-10-15,Laptop,Electronics,South,2,50349,100698,86918
+ORD-10801,2026-10-15,Water Purifier,Home & Kitchen,West,1,12349,12349,9099
+ORD-10802,2026-10-15,Gel Pen Set,Stationery,West,3,237,711,314
+ORD-10803,2026-10-16,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10804,2026-10-16,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10805,2026-10-16,Water Purifier,Home & Kitchen,North,1,12999,12999,9099
+ORD-10806,2026-10-17,Water Purifier,Home & Kitchen,East,1,12349,12349,9099
+ORD-10807,2026-10-17,Backpack,Fashion,West,3,1619,4857,2806
+ORD-10808,2026-10-18,Air Fryer,Home & Kitchen,North,1,6499,6499,4419
+ORD-10809,2026-10-18,Smartphone,Electronics,West,2,17099,34198,29638
+ORD-10810,2026-10-19,Notebook Pack,Stationery,East,7,399,2793,1396
+ORD-10811,2026-10-20,Backpack,Fashion,North,2,1709,3418,1871
+ORD-10812,2026-10-20,Backpack,Fashion,West,1,1799,1799,935
+ORD-10813,2026-10-20,Running Shoes,Fashion,East,1,3134,3134,1814
+ORD-10814,2026-10-20,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10815,2026-10-21,Notebook Pack,Stationery,West,6,359,2154,1197
+ORD-10816,2026-10-21,Notebook Pack,Stationery,North,2,379,758,399
+ORD-10817,2026-10-22,Running Shoes,Fashion,East,4,2969,11876,7258
+ORD-10818,2026-10-23,Notebook Pack,Stationery,East,7,379,2653,1396
+ORD-10819,2026-10-23,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10820,2026-10-24,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10821,2026-10-24,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10822,2026-10-25,Gel Pen Set,Stationery,West,4,237,948,418
+ORD-10823,2026-10-26,Air Fryer,Home & Kitchen,East,2,6499,12998,8839
+ORD-10824,2026-10-26,Mixer Grinder,Home & Kitchen,East,3,3149,9447,6928
+ORD-10825,2026-10-26,Mixer Grinder,Home & Kitchen,West,1,3149,3149,2309
+ORD-10826,2026-10-26,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10827,2026-10-28,Notebook Pack,Stationery,West,4,359,1436,798
+ORD-10828,2026-10-29,Running Shoes,Fashion,South,4,3134,12536,7258
+ORD-10829,2026-10-29,Backpack,Fashion,South,4,1709,6836,3742
+ORD-10830,2026-10-30,Running Shoes,Fashion,South,2,2969,5938,3629
+ORD-10831,2026-10-30,Notebook Pack,Stationery,East,7,399,2793,1396
+ORD-10832,2026-10-31,Wireless Earbuds,Electronics,West,2,2499,4998,2999
+ORD-10833,2026-10-31,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10834,2026-10-31,Gel Pen Set,Stationery,East,6,224,1344,627
+ORD-10835,2026-10-31,Gel Pen Set,Stationery,South,6,249,1494,627
+ORD-10836,2026-11-01,Smartwatch,Electronics,West,2,5399,10798,7799
+ORD-10837,2026-11-02,Sunglasses,Fashion,North,4,1499,5996,2698
+ORD-10838,2026-11-02,Notebook Pack,Stationery,South,7,399,2793,1396
+ORD-10839,2026-11-03,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10840,2026-11-03,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10841,2026-11-04,Mixer Grinder,Home & Kitchen,North,2,3149,6298,4619
+ORD-10842,2026-11-04,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10843,2026-11-04,Wireless Earbuds,Electronics,East,3,2249,6747,4498
+ORD-10844,2026-11-05,Mixer Grinder,Home & Kitchen,East,1,3499,3499,2309
+ORD-10845,2026-11-06,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10846,2026-11-07,Running Shoes,Fashion,East,2,3134,6268,3629
+ORD-10847,2026-11-07,Backpack,Fashion,West,1,1619,1619,935
+ORD-10848,2026-11-09,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10849,2026-11-09,Wireless Earbuds,Electronics,East,2,2499,4998,2999
+ORD-10850,2026-11-09,Backpack,Fashion,North,2,1619,3238,1871
+ORD-10851,2026-11-09,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10852,2026-11-10,Mixer Grinder,Home & Kitchen,South,3,3149,9447,6928
+ORD-10853,2026-11-10,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10854,2026-11-11,Wireless Earbuds,Electronics,North,3,2499,7497,4498
+ORD-10855,2026-11-12,Running Shoes,Fashion,East,1,3299,3299,1814
+ORD-10856,2026-11-12,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10857,2026-11-13,Wireless Earbuds,Electronics,South,1,2499,2499,1499
+ORD-10858,2026-11-13,Water Purifier,Home & Kitchen,South,2,11699,23398,18199
+ORD-10859,2026-11-14,Notebook Pack,Stationery,West,5,379,1895,998
+ORD-10860,2026-11-14,Running Shoes,Fashion,West,2,3299,6598,3629
+ORD-10861,2026-11-15,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10862,2026-11-15,Laptop,Electronics,West,2,50349,100698,86918
+ORD-10863,2026-11-16,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10864,2026-11-16,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10865,2026-11-16,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10866,2026-11-17,Running Shoes,Fashion,West,1,2969,2969,1814
+ORD-10867,2026-11-17,Air Fryer,Home & Kitchen,East,1,6499,6499,4419
+ORD-10868,2026-11-18,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10869,2026-11-18,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10870,2026-11-19,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10871,2026-11-19,Backpack,Fashion,South,2,1619,3238,1871
+ORD-10872,2026-11-19,Wireless Earbuds,Electronics,North,5,2499,12495,7497
+ORD-10873,2026-11-20,Mixer Grinder,Home & Kitchen,West,5,3324,16620,11547
+ORD-10874,2026-11-20,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10875,2026-11-21,Gel Pen Set,Stationery,East,8,224,1792,837
+ORD-10876,2026-11-21,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10877,2026-11-21,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10878,2026-11-21,Gel Pen Set,Stationery,West,8,224,1792,837
+ORD-10879,2026-11-22,Water Purifier,Home & Kitchen,North,1,11699,11699,9099
+ORD-10880,2026-11-23,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10881,2026-11-24,Wireless Earbuds,Electronics,West,3,2499,7497,4498
+ORD-10882,2026-11-24,Notebook Pack,Stationery,North,5,379,1895,998
+ORD-10883,2026-11-25,Smartwatch,Electronics,East,2,5999,11998,7799
+ORD-10884,2026-11-25,Running Shoes,Fashion,East,2,3299,6598,3629
+ORD-10885,2026-11-25,Gel Pen Set,Stationery,East,8,249,1992,837
+ORD-10886,2026-11-25,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10887,2026-11-26,Mixer Grinder,Home & Kitchen,West,3,3499,10497,6928
+ORD-10888,2026-11-26,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10889,2026-11-26,Backpack,Fashion,South,3,1709,5127,2806
+ORD-10890,2026-11-27,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10891,2026-11-28,Notebook Pack,Stationery,West,4,399,1596,798
+ORD-10892,2026-11-28,Wireless Earbuds,Electronics,West,1,2249,2249,1499
+ORD-10893,2026-11-30,Sunglasses,Fashion,South,1,1424,1424,675
+`;
+var $=function(id){return document.getElementById(id);};
+var ds=null, st=null, charts={}, sourceName='Sample sales data';
+
+function tok(){
+  var cs=getComputedStyle(document.documentElement);
+  function g(n){return cs.getPropertyValue(n).trim();}
+  return {s1:g('--s1'),fg:g('--fg'),fg2:g('--fg2'),grid:g('--grid'),axis:g('--axis'),surface:g('--surface')};
+}
+function hexA(h,a){ h=h.replace('#',''); if(h.length===3) h=h.replace(/(.)/g,'$1$1'); var n=parseInt(h,16); return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'; }
+function short(l,n){ return l.length>n?l.slice(0,n-1)+'…':l; }
+
+var crosshair={id:'crosshair',afterDatasetsDraw:function(c){
+  var a=c.tooltip&&c.tooltip.getActiveElements?c.tooltip.getActiveElements():[];
+  if(!a.length) return;
+  var x=a[0].element.x, ca=c.chartArea, ctx=c.ctx;
+  ctx.save(); ctx.strokeStyle=tok().axis; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,ca.top); ctx.lineTo(x,ca.bottom); ctx.stroke(); ctx.restore();
+}};
+var barLabels={id:'barLabels',afterDatasetsDraw:function(c){
+  var horiz=c.options.indexAxis==='y', ctx=c.ctx, t=tok();
+  ctx.save(); ctx.fillStyle=t.fg2; ctx.font='500 11px Inter, system-ui, sans-serif';
+  c.getDatasetMeta(0).data.forEach(function(b,i){
+    var v=c.data.datasets[0].data[i]; if(v===undefined||v===null) return;
+    if(horiz){ ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(money(v),b.x+6,b.y); }
+    else { ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(money(v),b.x,b.y-4); }
+  });
+  ctx.restore();
+}};
+
+function tipBase(t){
+  return {backgroundColor:t.surface,titleColor:t.fg,bodyColor:t.fg2,borderColor:t.axis,borderWidth:1,padding:10,displayColors:false,cornerRadius:8,
+    titleFont:{family:'Inter, system-ui, sans-serif',weight:'600'},bodyFont:{family:'Inter, system-ui, sans-serif'}};
+}
+function fmtMetric(v){ return st.metric==='revenue'?moneyFull(v):inr.format(v); }
+function trendOptions(){
+  var t=tok();
+  return {responsive:true,maintainAspectRatio:false,animation:{duration:250},interaction:{mode:'index',intersect:false},
+    layout:{padding:{right:6}},
+    plugins:{legend:{display:false},tooltip:Object.assign(tipBase(t),{callbacks:{
+      title:function(i){return monthFull(charts.trendMi[i[0].dataIndex]);},
+      label:function(c){return (st.metric==='revenue'?'Revenue ':st.metric==='orders'?'Orders ':'Units ')+fmtMetric(c.parsed.y);}}})},
+    scales:{x:{grid:{display:false},border:{color:t.axis},ticks:{color:t.fg2,maxRotation:0,autoSkipPadding:14,font:{size:11}}},
+      y:{beginAtZero:true,grid:{color:t.grid},border:{display:false},ticks:{color:t.fg2,maxTicksLimit:6,font:{size:11},
+        callback:function(v){return st.metric==='revenue'?money(v):inr.format(v);}}}}};
+}
+function barOptions(horiz,total,onPick){
+  var t=tok(), valAx={beginAtZero:true,grid:{color:t.grid},border:{display:false},ticks:{color:t.fg2,maxTicksLimit:5,font:{size:11},callback:function(v){return money(v);}}};
+  var catAx={grid:{display:false},border:{color:t.axis},ticks:{color:t.fg2,font:{size:12},callback:function(v){return short(this.getLabelForValue(v),horiz?20:12);}}};
+  return {indexAxis:horiz?'y':'x',responsive:true,maintainAspectRatio:false,animation:{duration:250},
+    layout:{padding:horiz?{right:64}:{top:20}},
+    onClick:function(e,els,chart){ if(els.length) onPick(chart.data.labels[els[0].index]); },
+    onHover:function(e,els){ if(e.native&&e.native.target) e.native.target.style.cursor=els.length?'pointer':'default'; },
+    plugins:{legend:{display:false},tooltip:Object.assign(tipBase(t),{callbacks:{
+      label:function(c){return moneyFull(c.parsed[horiz?'x':'y'])+(total?'  ·  '+(c.parsed[horiz?'x':'y']/total*100).toFixed(1)+'% of revenue':'');}}})},
+    scales:horiz?{x:valAx,y:catAx}:{x:catAx,y:valAx}};
+}
+function toggle(set,v){ if(set.has(v)) set.delete(v); else set.add(v); }
+function pickCat(v){ toggle(st.cats,v); syncChips(); render(); }
+function pickReg(v){ toggle(st.regs,v); syncChips(); render(); }
+function pickProd(v){ st.product=(st.product===v?'':v); $('product').value=st.product; render(); }
+
+function ensureCharts(){
+  if(charts.trend) return;
+  var t=tok();
+  charts.trend=new Chart($('cTrend'),{type:'line',plugins:[crosshair],
+    data:{labels:[],datasets:[{data:[],borderColor:t.s1,backgroundColor:hexA(t.s1,.12),borderWidth:2,fill:true,tension:.2,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:t.s1,pointHoverBorderColor:t.surface,pointHoverBorderWidth:2}]},
+    options:trendOptions()});
+  function bar(id,horiz){ return new Chart($(id),{type:'bar',plugins:[barLabels],data:{labels:[],datasets:[{data:[],backgroundColor:t.s1,borderRadius:4,borderSkipped:horiz?'start':'bottom',maxBarThickness:28}]},options:barOptions(horiz,0,function(){})}); }
+  charts.cat=bar('cCat',true); charts.reg=bar('cReg',false); charts.prod=bar('cProd',true);
+}
+function fillBar(chart,pairs,horiz,onPick,selected){
+  var t=tok(), total=0; pairs.forEach(function(p){total+=p[1];});
+  chart.data.labels=pairs.map(function(p){return p[0];});
+  chart.data.datasets[0].data=pairs.map(function(p){return p[1];});
+  chart.data.datasets[0].backgroundColor=pairs.map(function(p){return (!selected||!selected.size||selected.has(p[0]))?t.s1:hexA(t.s1,.3);});
+  chart.options=barOptions(horiz,total,onPick);
+  chart.update();
+}
+
+function delta(cur,prev,kind){
+  if(prev===null||prev===undefined||prev===0&&kind!=='pts') return '<span class="delta">No earlier period to compare</span>';
+  var d,txt;
+  if(kind==='pts'){ d=(cur-prev)*100; txt=Math.abs(d).toFixed(1)+' pts'; }
+  else { d=(cur-prev)/prev*100; txt=Math.abs(d).toFixed(1)+'%'; }
+  var cls=Math.abs(d)<0.05?'':(d>0?'up':'down');
+  return '<span class="delta '+cls+'">'+(d>0.05?'▲ ':d<-0.05?'▼ ':'● ')+txt+' vs previous period</span>';
+}
+function renderKPIs(cur,prev){
+  var k=[
+    ['Total revenue',money(cur.rev),delta(cur.rev,prev&&prev.rev)],
+    ['Orders',inr.format(cur.orders),delta(cur.orders,prev&&prev.orders)]
+  ];
+  if(ds.hasQty) k.push(['Units sold',inr.format(cur.units),delta(cur.units,prev&&prev.units)]);
+  k.push(['Average order value',moneyFull(cur.aov),delta(cur.aov,prev&&prev.aov)]);
+  if(ds.hasCost&&cur.margin!==null) k.push(['Profit margin',(cur.margin*100).toFixed(1)+'%',delta(cur.margin,prev&&prev.margin,'pts')]);
+  $('kpis').innerHTML=k.map(function(x){return '<div class="card kpi"><span class="l">'+x[0]+'</span><span class="v">'+x[1]+'</span>'+x[2]+'</div>';}).join('');
+}
+
+function render(){
+  if(!ds) return;
+  ensureCharts();
+  var rows=applyFilters(ds.rows,st), cur=summarize(rows);
+  var len=st.to-st.from+DAY;
+  var pr=applyFilters(ds.rows,{from:st.from-len,to:st.from-DAY,product:st.product,cats:st.cats,regs:st.regs});
+  var prev=pr.length?summarize(pr):null;
+  $('empty').hidden=rows.length>0;
+  renderKPIs(cur,prev);
+
+  var mo=monthly(rows,st.metric); charts.trendMi=mo.mi;
+  var tr=charts.trend, t=tok(), d0=tr.data.datasets[0];
+  tr.data.labels=mo.mi.map(monthShort); d0.data=mo.vals;
+  d0.borderColor=t.s1; d0.backgroundColor=hexA(t.s1,.12); d0.pointHoverBackgroundColor=t.s1; d0.pointHoverBorderColor=t.surface;
+  d0.pointRadius=mo.vals.map(function(_,i){return i===mo.vals.length-1?4:0;});
+  d0.pointBackgroundColor=t.s1; d0.pointBorderColor=t.surface; d0.pointBorderWidth=2;
+  tr.options=trendOptions(); tr.update();
+  $('trendTitle').textContent=(st.metric==='revenue'?'Revenue':st.metric==='orders'?'Orders':'Units sold')+' trend by month';
+  $('mtable').innerHTML='<tr><th>Month</th><th class="n">'+(st.metric==='revenue'?'Revenue':st.metric==='orders'?'Orders':'Units')+'</th></tr>'+
+    mo.mi.map(function(m,i){return '<tr><td>'+monthFull(m)+'</td><td class="n">'+(st.metric==='revenue'?moneyFull(mo.vals[i]):inr.format(mo.vals[i]))+'</td></tr>';}).join('');
+
+  fillBar(charts.cat,groupSum(rows,'category'),true,pickCat,st.cats);
+  fillBar(charts.reg,groupSum(rows,'region'),false,pickReg,st.regs);
+  var prods=groupSum(rows,'product');
+  fillBar(charts.prod,prods.slice(0,5),true,pickProd,st.product?new Set([st.product]):null);
+
+  var catOf={}; rows.forEach(function(r){catOf[r.product]=r.category;});
+  var units={}; rows.forEach(function(r){units[r.product]=(units[r.product]||0)+r.qty;});
+  var maxV=prods.length?prods[0][1]:1;
+  $('ptable').innerHTML='<tr><th>Product</th><th>Category</th>'+(ds.hasQty?'<th class="n">Units</th>':'')+'<th class="n">Revenue</th><th class="n">Share</th></tr>'+
+    prods.slice(0,8).map(function(p){var sh=cur.rev?p[1]/cur.rev*100:0;
+      return '<tr><td>'+esc(p[0])+'</td><td>'+esc(catOf[p[0]])+'</td>'+(ds.hasQty?'<td class="n">'+inr.format(units[p[0]])+'</td>':'')+'<td class="n">'+moneyFull(p[1])+'</td><td class="n"><span class="share" style="width:'+Math.round(p[1]/maxV*40)+'px"></span>'+sh.toFixed(1)+'%</td></tr>';}).join('');
+  $('insights').innerHTML=insights(rows,ds).map(function(s){return '<li>'+s+'</li>';}).join('');
+}
+
+function syncChips(){
+  [['cats',st.cats],['regs',st.regs]].forEach(function(p){
+    Array.prototype.forEach.call($(p[0]).children,function(b){ b.setAttribute('aria-pressed',p[1].has(b.dataset.v)?'true':'false'); });
+  });
+}
+function buildChips(id,values,set,onPick){
+  var box=$(id); box.innerHTML='';
+  values.forEach(function(v){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=v; b.dataset.v=v; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){onPick(v);}); box.appendChild(b);
+  });
+}
+function syncDates(){
+  $('from').value=isoDay(st.from); $('to').value=isoDay(st.to); $('preset').value=st.preset;
+}
+function initState(){
+  var keep=st&&st.metric==='units'&&!ds.hasQty?'revenue':(st?st.metric:'revenue');
+  st={from:ds.min,to:ds.max,preset:'all',product:'',cats:new Set(),regs:new Set(),metric:keep};
+}
+function setupControls(){
+  $('from').min=$('to').min=isoDay(ds.min); $('from').max=$('to').max=isoDay(ds.max);
+  var ps=$('product'); ps.innerHTML='<option value="">All products</option>'+ds.products.map(function(p){return '<option>'+esc(p)+'</option>';}).join('');
+  ps.value=st.product;
+  buildChips('cats',ds.cats,st.cats,pickCat); buildChips('regs',ds.regs,st.regs,pickReg);
+  $('catSlicer').hidden=!ds.hasCat; $('regSlicer').hidden=!ds.hasReg;
+  $('unitsBtn').hidden=!ds.hasQty;
+  Array.prototype.forEach.call($('metric').children,function(b){b.setAttribute('aria-pressed',b.dataset.m===st.metric?'true':'false');});
+  syncDates(); syncChips();
+}
+function showErr(msg){ $('err').textContent=msg; $('err').hidden=false; }
+function load(res,name){
+  if(res.error){ showErr(res.error); return false; }
+  $('err').hidden=true; ds=res; sourceName=name; initState(); setupControls();
+  $('source').textContent=name+' · '+inr.format(ds.count)+' rows · '+dateLabel(ds.min)+' to '+dateLabel(ds.max)+(ds.skipped?' · '+ds.skipped+' rows skipped (missing date or revenue)':'');
+  render(); return true;
+}
+function handleFile(f){
+  if(!f) return;
+  function done(objs){ load(buildDataset(objs),f.name); }
+  try{
+    if(/\.(xlsx|xls)$/i.test(f.name)){
+      if(!window.XLSX){ showErr('The Excel reader did not load. Check your connection or import a CSV file instead.'); return; }
+      f.arrayBuffer().then(function(buf){
+        var wb=XLSX.read(buf,{type:'array',cellDates:true}), ws=wb.Sheets[wb.SheetNames[0]];
+        done(XLSX.utils.sheet_to_json(ws,{defval:'',raw:true}));
+      }).catch(function(e){showErr('Could not read this Excel file: '+e.message);});
+    } else {
+      f.text().then(function(txt){done(parseCSV(txt));}).catch(function(e){showErr('Could not read this file: '+e.message);});
+    }
+  }catch(e){ showErr('Could not read this file: '+e.message); }
+}
+
+$('importBtn').addEventListener('click',function(){$('file').click();});
+$('file').addEventListener('change',function(e){handleFile(e.target.files[0]); e.target.value='';});
+$('sample').addEventListener('click',function(){load(buildDataset(parseCSV(SAMPLE_CSV)),'Sample sales data');});
+$('reset').addEventListener('click',function(){ initState(); setupControls(); render(); });
+$('preset').addEventListener('change',function(e){
+  var v=e.target.value; st.preset=v;
+  if(v!=='custom'){ var r=presetRange(v,ds); st.from=r[0]; st.to=r[1]; syncDates(); }
+  render();
+});
+function dateInput(key){
+  return function(e){
+    var t=Date.parse(e.target.value+'T00:00:00Z'); if(isNaN(t)) return;
+    st[key]=t; if(st.from>st.to){ if(key==='from') st.to=st.from; else st.from=st.to; }
+    st.preset='custom'; syncDates(); render();
+  };
+}
+$('from').addEventListener('change',dateInput('from'));
+$('to').addEventListener('change',dateInput('to'));
+$('product').addEventListener('change',function(e){st.product=e.target.value; render();});
+$('metric').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return; st.metric=b.dataset.m;
+  Array.prototype.forEach.call($('metric').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  render();
+});
+['dragenter','dragover'].forEach(function(n){window.addEventListener(n,function(e){e.preventDefault(); document.body.classList.add('dragging');});});
+['dragleave','drop'].forEach(function(n){window.addEventListener(n,function(e){ if(n==='dragleave'&&e.relatedTarget) return; e.preventDefault(); document.body.classList.remove('dragging'); });});
+window.addEventListener('drop',function(e){ if(e.dataTransfer&&e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]); });
+
+if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){render();});
+new MutationObserver(function(){render();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+if(window.Chart){ load(buildDataset(parseCSV(SAMPLE_CSV)),'Sample sales data'); }
+else { $('source').textContent='The chart library did not load. Check your connection and reload.'; }
+</script>

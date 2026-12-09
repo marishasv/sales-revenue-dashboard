@@ -1,0 +1,894 @@
+Order ID,Order Date,Product,Category,Region,Quantity,Unit Price,Revenue,Cost
+ORD-10001,2025-01-02,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10002,2025-01-03,Sunglasses,Fashion,West,5,1424,7120,3373
+ORD-10003,2025-01-05,Sunglasses,Fashion,South,2,1499,2998,1349
+ORD-10004,2025-01-06,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10005,2025-01-08,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10006,2025-01-08,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10007,2025-01-08,Backpack,Fashion,South,2,1709,3418,1871
+ORD-10008,2025-01-08,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10009,2025-01-12,Laptop,Electronics,South,2,47699,95398,86918
+ORD-10010,2025-01-12,Water Purifier,Home & Kitchen,East,1,12999,12999,9099
+ORD-10011,2025-01-14,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10012,2025-01-15,Smartwatch,Electronics,North,1,5699,5699,3899
+ORD-10013,2025-01-15,Air Fryer,Home & Kitchen,East,2,5849,11698,8839
+ORD-10014,2025-01-18,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10015,2025-01-18,Smartwatch,Electronics,North,2,5399,10798,7799
+ORD-10016,2025-01-21,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10017,2025-01-21,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10018,2025-01-22,Wireless Earbuds,Electronics,North,2,2499,4998,2999
+ORD-10019,2025-01-24,Notebook Pack,Stationery,North,7,359,2513,1396
+ORD-10020,2025-01-28,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10021,2025-01-28,Gel Pen Set,Stationery,West,5,249,1245,523
+ORD-10022,2025-01-30,Wireless Earbuds,Electronics,North,1,2249,2249,1499
+ORD-10023,2025-01-30,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10024,2025-01-30,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10025,2025-02-01,Gel Pen Set,Stationery,West,4,237,948,418
+ORD-10026,2025-02-02,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10027,2025-02-02,Wireless Earbuds,Electronics,North,5,2249,11245,7497
+ORD-10028,2025-02-02,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10029,2025-02-03,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10030,2025-02-03,Water Purifier,Home & Kitchen,North,2,12999,25998,18199
+ORD-10031,2025-02-03,Sunglasses,Fashion,North,1,1499,1499,675
+ORD-10032,2025-02-03,Water Purifier,Home & Kitchen,West,2,11699,23398,18199
+ORD-10033,2025-02-04,Notebook Pack,Stationery,South,8,359,2872,1596
+ORD-10034,2025-02-04,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10035,2025-02-06,Gel Pen Set,Stationery,West,5,237,1185,523
+ORD-10036,2025-02-08,Backpack,Fashion,North,1,1799,1799,935
+ORD-10037,2025-02-10,Notebook Pack,Stationery,South,3,379,1137,598
+ORD-10038,2025-02-12,Air Fryer,Home & Kitchen,East,2,5849,11698,8839
+ORD-10039,2025-02-14,Smartwatch,Electronics,South,1,5999,5999,3899
+ORD-10040,2025-02-14,Laptop,Electronics,South,2,50349,100698,86918
+ORD-10041,2025-02-14,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10042,2025-02-17,Gel Pen Set,Stationery,North,5,249,1245,523
+ORD-10043,2025-02-18,Notebook Pack,Stationery,West,3,379,1137,598
+ORD-10044,2025-02-18,Laptop,Electronics,East,1,52999,52999,43459
+ORD-10045,2025-02-19,Running Shoes,Fashion,West,5,3134,15670,9072
+ORD-10046,2025-02-21,Notebook Pack,Stationery,North,2,379,758,399
+ORD-10047,2025-02-22,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10048,2025-02-23,Gel Pen Set,Stationery,West,7,249,1743,732
+ORD-10049,2025-02-24,Smartphone,Electronics,West,2,17099,34198,29638
+ORD-10050,2025-02-25,Backpack,Fashion,North,2,1619,3238,1871
+ORD-10051,2025-02-26,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10052,2025-02-26,Air Fryer,Home & Kitchen,West,2,6499,12998,8839
+ORD-10053,2025-02-27,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10054,2025-03-01,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10055,2025-03-02,Backpack,Fashion,West,1,1799,1799,935
+ORD-10056,2025-03-03,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10057,2025-03-04,Wireless Earbuds,Electronics,North,3,2249,6747,4498
+ORD-10058,2025-03-04,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10059,2025-03-05,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10060,2025-03-05,Gel Pen Set,Stationery,East,2,249,498,209
+ORD-10061,2025-03-05,Backpack,Fashion,North,1,1799,1799,935
+ORD-10062,2025-03-06,Gel Pen Set,Stationery,South,8,224,1792,837
+ORD-10063,2025-03-08,Wireless Earbuds,Electronics,West,5,2249,11245,7497
+ORD-10064,2025-03-08,Wireless Earbuds,Electronics,East,3,2374,7122,4498
+ORD-10065,2025-03-08,Notebook Pack,Stationery,West,7,399,2793,1396
+ORD-10066,2025-03-09,Notebook Pack,Stationery,East,7,379,2653,1396
+ORD-10067,2025-03-09,Gel Pen Set,Stationery,North,6,249,1494,627
+ORD-10068,2025-03-11,Mixer Grinder,Home & Kitchen,North,2,3499,6998,4619
+ORD-10069,2025-03-12,Smartphone,Electronics,East,2,18049,36098,29638
+ORD-10070,2025-03-13,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10071,2025-03-15,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10072,2025-03-17,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10073,2025-03-19,Smartphone,Electronics,East,1,18999,18999,14819
+ORD-10074,2025-03-20,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10075,2025-03-22,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10076,2025-03-24,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10077,2025-03-26,Sunglasses,Fashion,East,5,1499,7495,3373
+ORD-10078,2025-03-27,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10079,2025-03-27,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10080,2025-03-28,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10081,2025-03-28,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10082,2025-03-29,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10083,2025-03-30,Backpack,Fashion,South,1,1799,1799,935
+ORD-10084,2025-03-30,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10085,2025-03-30,Sunglasses,Fashion,South,4,1499,5996,2698
+ORD-10086,2025-04-02,Notebook Pack,Stationery,North,5,359,1795,998
+ORD-10087,2025-04-04,Running Shoes,Fashion,West,4,3299,13196,7258
+ORD-10088,2025-04-05,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10089,2025-04-07,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10090,2025-04-08,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10091,2025-04-13,Mixer Grinder,Home & Kitchen,South,3,3149,9447,6928
+ORD-10092,2025-04-13,Wireless Earbuds,Electronics,South,2,2249,4498,2999
+ORD-10093,2025-04-13,Notebook Pack,Stationery,West,2,399,798,399
+ORD-10094,2025-04-13,Smartwatch,Electronics,South,2,5699,11398,7799
+ORD-10095,2025-04-14,Notebook Pack,Stationery,North,3,379,1137,598
+ORD-10096,2025-04-15,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10097,2025-04-15,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10098,2025-04-17,Backpack,Fashion,East,4,1619,6476,3742
+ORD-10099,2025-04-18,Notebook Pack,Stationery,East,4,379,1516,798
+ORD-10100,2025-04-19,Mixer Grinder,Home & Kitchen,South,5,3499,17495,11547
+ORD-10101,2025-04-20,Notebook Pack,Stationery,South,5,399,1995,998
+ORD-10102,2025-04-21,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10103,2025-04-21,Smartwatch,Electronics,North,2,5399,10798,7799
+ORD-10104,2025-04-22,Air Fryer,Home & Kitchen,North,2,5849,11698,8839
+ORD-10105,2025-04-22,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10106,2025-04-24,Mixer Grinder,Home & Kitchen,West,3,3149,9447,6928
+ORD-10107,2025-04-26,Notebook Pack,Stationery,North,5,399,1995,998
+ORD-10108,2025-04-27,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10109,2025-04-28,Water Purifier,Home & Kitchen,North,2,12349,24698,18199
+ORD-10110,2025-04-29,Smartwatch,Electronics,South,1,5999,5999,3899
+ORD-10111,2025-04-29,Wireless Earbuds,Electronics,South,5,2499,12495,7497
+ORD-10112,2025-04-29,Mixer Grinder,Home & Kitchen,South,4,3149,12596,9237
+ORD-10113,2025-04-30,Sunglasses,Fashion,North,5,1499,7495,3373
+ORD-10114,2025-05-01,Gel Pen Set,Stationery,North,6,237,1422,627
+ORD-10115,2025-05-02,Notebook Pack,Stationery,South,6,379,2274,1197
+ORD-10116,2025-05-03,Backpack,Fashion,East,4,1799,7196,3742
+ORD-10117,2025-05-03,Air Fryer,Home & Kitchen,East,1,6499,6499,4419
+ORD-10118,2025-05-03,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10119,2025-05-04,Notebook Pack,Stationery,West,4,379,1516,798
+ORD-10120,2025-05-04,Wireless Earbuds,Electronics,North,5,2499,12495,7497
+ORD-10121,2025-05-07,Notebook Pack,Stationery,North,8,399,3192,1596
+ORD-10122,2025-05-08,Notebook Pack,Stationery,East,5,399,1995,998
+ORD-10123,2025-05-09,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10124,2025-05-09,Notebook Pack,Stationery,West,5,399,1995,998
+ORD-10125,2025-05-09,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10126,2025-05-09,Wireless Earbuds,Electronics,West,5,2249,11245,7497
+ORD-10127,2025-05-10,Water Purifier,Home & Kitchen,North,1,12349,12349,9099
+ORD-10128,2025-05-10,Mixer Grinder,Home & Kitchen,South,3,3499,10497,6928
+ORD-10129,2025-05-11,Running Shoes,Fashion,East,1,3134,3134,1814
+ORD-10130,2025-05-19,Sunglasses,Fashion,South,3,1424,4272,2024
+ORD-10131,2025-05-20,Notebook Pack,Stationery,West,2,379,758,399
+ORD-10132,2025-05-21,Backpack,Fashion,North,3,1799,5397,2806
+ORD-10133,2025-05-22,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10134,2025-05-23,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10135,2025-05-23,Mixer Grinder,Home & Kitchen,West,3,3149,9447,6928
+ORD-10136,2025-05-23,Running Shoes,Fashion,West,4,3134,12536,7258
+ORD-10137,2025-05-24,Wireless Earbuds,Electronics,East,1,2499,2499,1499
+ORD-10138,2025-05-24,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10139,2025-05-24,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10140,2025-05-25,Notebook Pack,Stationery,East,3,399,1197,598
+ORD-10141,2025-05-25,Backpack,Fashion,West,4,1709,6836,3742
+ORD-10142,2025-05-29,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10143,2025-05-29,Notebook Pack,Stationery,North,3,379,1137,598
+ORD-10144,2025-05-31,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10145,2025-06-01,Wireless Earbuds,Electronics,North,4,2374,9496,5998
+ORD-10146,2025-06-02,Water Purifier,Home & Kitchen,North,2,12349,24698,18199
+ORD-10147,2025-06-02,Sunglasses,Fashion,South,2,1499,2998,1349
+ORD-10148,2025-06-03,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10149,2025-06-03,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10150,2025-06-04,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10151,2025-06-05,Mixer Grinder,Home & Kitchen,East,3,3499,10497,6928
+ORD-10152,2025-06-05,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10153,2025-06-06,Notebook Pack,Stationery,North,6,359,2154,1197
+ORD-10154,2025-06-06,Backpack,Fashion,West,4,1619,6476,3742
+ORD-10155,2025-06-06,Backpack,Fashion,West,5,1709,8545,4677
+ORD-10156,2025-06-09,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10157,2025-06-10,Gel Pen Set,Stationery,West,4,249,996,418
+ORD-10158,2025-06-10,Laptop,Electronics,North,2,50349,100698,86918
+ORD-10159,2025-06-11,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10160,2025-06-15,Sunglasses,Fashion,East,1,1499,1499,675
+ORD-10161,2025-06-15,Gel Pen Set,Stationery,South,7,237,1659,732
+ORD-10162,2025-06-16,Laptop,Electronics,North,1,47699,47699,43459
+ORD-10163,2025-06-16,Gel Pen Set,Stationery,South,2,224,448,209
+ORD-10164,2025-06-17,Gel Pen Set,Stationery,South,7,224,1568,732
+ORD-10165,2025-06-17,Water Purifier,Home & Kitchen,North,2,11699,23398,18199
+ORD-10166,2025-06-18,Laptop,Electronics,North,2,47699,95398,86918
+ORD-10167,2025-06-21,Gel Pen Set,Stationery,West,7,249,1743,732
+ORD-10168,2025-06-21,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10169,2025-06-22,Air Fryer,Home & Kitchen,South,2,5849,11698,8839
+ORD-10170,2025-06-23,Gel Pen Set,Stationery,South,7,237,1659,732
+ORD-10171,2025-06-24,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10172,2025-06-25,Backpack,Fashion,East,5,1709,8545,4677
+ORD-10173,2025-06-25,Notebook Pack,Stationery,East,3,399,1197,598
+ORD-10174,2025-06-27,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10175,2025-06-28,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10176,2025-07-01,Laptop,Electronics,West,1,50349,50349,43459
+ORD-10177,2025-07-03,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10178,2025-07-03,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10179,2025-07-05,Gel Pen Set,Stationery,East,7,249,1743,732
+ORD-10180,2025-07-08,Gel Pen Set,Stationery,East,4,224,896,418
+ORD-10181,2025-07-08,Smartphone,Electronics,South,1,18049,18049,14819
+ORD-10182,2025-07-08,Running Shoes,Fashion,East,4,3299,13196,7258
+ORD-10183,2025-07-09,Gel Pen Set,Stationery,East,6,249,1494,627
+ORD-10184,2025-07-10,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10185,2025-07-11,Notebook Pack,Stationery,West,4,399,1596,798
+ORD-10186,2025-07-11,Wireless Earbuds,Electronics,West,1,2374,2374,1499
+ORD-10187,2025-07-12,Mixer Grinder,Home & Kitchen,North,3,3324,9972,6928
+ORD-10188,2025-07-13,Smartwatch,Electronics,South,1,5399,5399,3899
+ORD-10189,2025-07-13,Gel Pen Set,Stationery,North,8,237,1896,837
+ORD-10190,2025-07-13,Notebook Pack,Stationery,West,7,379,2653,1396
+ORD-10191,2025-07-13,Wireless Earbuds,Electronics,East,5,2499,12495,7497
+ORD-10192,2025-07-13,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10193,2025-07-14,Gel Pen Set,Stationery,West,8,249,1992,837
+ORD-10194,2025-07-15,Sunglasses,Fashion,North,3,1349,4047,2024
+ORD-10195,2025-07-16,Notebook Pack,Stationery,South,4,359,1436,798
+ORD-10196,2025-07-19,Mixer Grinder,Home & Kitchen,South,5,3324,16620,11547
+ORD-10197,2025-07-19,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10198,2025-07-21,Gel Pen Set,Stationery,West,5,249,1245,523
+ORD-10199,2025-07-21,Mixer Grinder,Home & Kitchen,East,1,3499,3499,2309
+ORD-10200,2025-07-23,Gel Pen Set,Stationery,South,2,249,498,209
+ORD-10201,2025-07-23,Smartphone,Electronics,West,2,18049,36098,29638
+ORD-10202,2025-07-23,Mixer Grinder,Home & Kitchen,West,3,3324,9972,6928
+ORD-10203,2025-07-27,Running Shoes,Fashion,South,4,3134,12536,7258
+ORD-10204,2025-07-28,Running Shoes,Fashion,West,1,3299,3299,1814
+ORD-10205,2025-07-29,Water Purifier,Home & Kitchen,East,1,12999,12999,9099
+ORD-10206,2025-07-29,Water Purifier,Home & Kitchen,East,2,12999,25998,18199
+ORD-10207,2025-07-30,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10208,2025-08-01,Mixer Grinder,Home & Kitchen,East,1,3324,3324,2309
+ORD-10209,2025-08-02,Backpack,Fashion,North,1,1799,1799,935
+ORD-10210,2025-08-03,Gel Pen Set,Stationery,North,7,249,1743,732
+ORD-10211,2025-08-04,Notebook Pack,Stationery,South,7,379,2653,1396
+ORD-10212,2025-08-05,Notebook Pack,Stationery,North,4,359,1436,798
+ORD-10213,2025-08-05,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10214,2025-08-05,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10215,2025-08-05,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10216,2025-08-06,Running Shoes,Fashion,South,3,3134,9402,5443
+ORD-10217,2025-08-08,Gel Pen Set,Stationery,North,3,237,711,314
+ORD-10218,2025-08-08,Wireless Earbuds,Electronics,South,3,2499,7497,4498
+ORD-10219,2025-08-09,Backpack,Fashion,West,1,1799,1799,935
+ORD-10220,2025-08-10,Gel Pen Set,Stationery,East,2,224,448,209
+ORD-10221,2025-08-11,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10222,2025-08-12,Gel Pen Set,Stationery,West,8,237,1896,837
+ORD-10223,2025-08-14,Notebook Pack,Stationery,North,8,379,3032,1596
+ORD-10224,2025-08-15,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10225,2025-08-17,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10226,2025-08-17,Running Shoes,Fashion,West,5,3299,16495,9072
+ORD-10227,2025-08-19,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10228,2025-08-20,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10229,2025-08-20,Backpack,Fashion,East,1,1799,1799,935
+ORD-10230,2025-08-20,Water Purifier,Home & Kitchen,North,1,11699,11699,9099
+ORD-10231,2025-08-20,Smartphone,Electronics,North,1,18999,18999,14819
+ORD-10232,2025-08-21,Backpack,Fashion,South,2,1619,3238,1871
+ORD-10233,2025-08-24,Water Purifier,Home & Kitchen,East,2,11699,23398,18199
+ORD-10234,2025-08-25,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10235,2025-08-25,Running Shoes,Fashion,North,2,3134,6268,3629
+ORD-10236,2025-08-28,Gel Pen Set,Stationery,South,8,249,1992,837
+ORD-10237,2025-08-29,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10238,2025-08-29,Gel Pen Set,Stationery,South,2,237,474,209
+ORD-10239,2025-08-29,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10240,2025-08-30,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10241,2025-08-31,Backpack,Fashion,West,3,1799,5397,2806
+ORD-10242,2025-08-31,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10243,2025-09-01,Wireless Earbuds,Electronics,East,1,2249,2249,1499
+ORD-10244,2025-09-03,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10245,2025-09-03,Water Purifier,Home & Kitchen,South,2,11699,23398,18199
+ORD-10246,2025-09-04,Smartwatch,Electronics,West,2,5699,11398,7799
+ORD-10247,2025-09-07,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10248,2025-09-08,Wireless Earbuds,Electronics,East,1,2499,2499,1499
+ORD-10249,2025-09-08,Wireless Earbuds,Electronics,South,5,2249,11245,7497
+ORD-10250,2025-09-10,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10251,2025-09-11,Water Purifier,Home & Kitchen,North,2,12349,24698,18199
+ORD-10252,2025-09-11,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10253,2025-09-11,Wireless Earbuds,Electronics,North,2,2249,4498,2999
+ORD-10254,2025-09-12,Gel Pen Set,Stationery,East,6,224,1344,627
+ORD-10255,2025-09-13,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10256,2025-09-14,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10257,2025-09-14,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10258,2025-09-15,Gel Pen Set,Stationery,South,6,237,1422,627
+ORD-10259,2025-09-16,Smartwatch,Electronics,East,2,5699,11398,7799
+ORD-10260,2025-09-16,Mixer Grinder,Home & Kitchen,North,4,3499,13996,9237
+ORD-10261,2025-09-19,Notebook Pack,Stationery,South,6,399,2394,1197
+ORD-10262,2025-09-19,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10263,2025-09-19,Mixer Grinder,Home & Kitchen,South,5,3499,17495,11547
+ORD-10264,2025-09-19,Laptop,Electronics,East,2,47699,95398,86918
+ORD-10265,2025-09-21,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10266,2025-09-23,Backpack,Fashion,East,3,1709,5127,2806
+ORD-10267,2025-09-25,Notebook Pack,Stationery,South,6,399,2394,1197
+ORD-10268,2025-09-25,Notebook Pack,Stationery,West,6,359,2154,1197
+ORD-10269,2025-09-25,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10270,2025-09-27,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10271,2025-09-28,Laptop,Electronics,East,1,50349,50349,43459
+ORD-10272,2025-09-28,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10273,2025-09-30,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10274,2025-10-01,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10275,2025-10-02,Gel Pen Set,Stationery,West,8,224,1792,837
+ORD-10276,2025-10-03,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10277,2025-10-03,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10278,2025-10-03,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10279,2025-10-03,Backpack,Fashion,East,1,1709,1709,935
+ORD-10280,2025-10-04,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10281,2025-10-04,Notebook Pack,Stationery,North,3,379,1137,598
+ORD-10282,2025-10-06,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10283,2025-10-07,Backpack,Fashion,South,3,1799,5397,2806
+ORD-10284,2025-10-08,Running Shoes,Fashion,North,4,3134,12536,7258
+ORD-10285,2025-10-09,Notebook Pack,Stationery,North,7,379,2653,1396
+ORD-10286,2025-10-09,Mixer Grinder,Home & Kitchen,West,4,3149,12596,9237
+ORD-10287,2025-10-10,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10288,2025-10-10,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10289,2025-10-10,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10290,2025-10-11,Mixer Grinder,Home & Kitchen,West,2,3324,6648,4619
+ORD-10291,2025-10-11,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10292,2025-10-12,Running Shoes,Fashion,East,3,3299,9897,5443
+ORD-10293,2025-10-12,Backpack,Fashion,South,1,1799,1799,935
+ORD-10294,2025-10-13,Gel Pen Set,Stationery,East,6,249,1494,627
+ORD-10295,2025-10-14,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10296,2025-10-14,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10297,2025-10-14,Gel Pen Set,Stationery,West,5,224,1120,523
+ORD-10298,2025-10-15,Backpack,Fashion,South,5,1619,8095,4677
+ORD-10299,2025-10-15,Air Fryer,Home & Kitchen,West,2,6499,12998,8839
+ORD-10300,2025-10-16,Wireless Earbuds,Electronics,West,4,2249,8996,5998
+ORD-10301,2025-10-16,Backpack,Fashion,South,5,1799,8995,4677
+ORD-10302,2025-10-17,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10303,2025-10-18,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10304,2025-10-20,Backpack,Fashion,West,2,1619,3238,1871
+ORD-10305,2025-10-20,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10306,2025-10-22,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10307,2025-10-22,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10308,2025-10-22,Smartwatch,Electronics,South,1,5399,5399,3899
+ORD-10309,2025-10-24,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10310,2025-10-24,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10311,2025-10-24,Smartphone,Electronics,South,1,18049,18049,14819
+ORD-10312,2025-10-25,Notebook Pack,Stationery,North,2,359,718,399
+ORD-10313,2025-10-26,Gel Pen Set,Stationery,South,7,249,1743,732
+ORD-10314,2025-10-26,Mixer Grinder,Home & Kitchen,South,3,3499,10497,6928
+ORD-10315,2025-10-26,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10316,2025-10-26,Running Shoes,Fashion,South,4,3299,13196,7258
+ORD-10317,2025-10-27,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10318,2025-10-27,Air Fryer,Home & Kitchen,North,1,6174,6174,4419
+ORD-10319,2025-10-27,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10320,2025-10-27,Wireless Earbuds,Electronics,South,4,2499,9996,5998
+ORD-10321,2025-10-30,Notebook Pack,Stationery,South,7,359,2513,1396
+ORD-10322,2025-10-30,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10323,2025-10-31,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10324,2025-10-31,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10325,2025-11-02,Sunglasses,Fashion,South,3,1349,4047,2024
+ORD-10326,2025-11-02,Mixer Grinder,Home & Kitchen,West,1,3499,3499,2309
+ORD-10327,2025-11-02,Mixer Grinder,Home & Kitchen,North,2,3324,6648,4619
+ORD-10328,2025-11-03,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10329,2025-11-03,Notebook Pack,Stationery,West,6,399,2394,1197
+ORD-10330,2025-11-03,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10331,2025-11-03,Backpack,Fashion,East,5,1799,8995,4677
+ORD-10332,2025-11-04,Notebook Pack,Stationery,South,5,379,1895,998
+ORD-10333,2025-11-04,Notebook Pack,Stationery,South,3,379,1137,598
+ORD-10334,2025-11-05,Wireless Earbuds,Electronics,South,1,2499,2499,1499
+ORD-10335,2025-11-06,Gel Pen Set,Stationery,North,6,237,1422,627
+ORD-10336,2025-11-06,Backpack,Fashion,East,5,1619,8095,4677
+ORD-10337,2025-11-07,Mixer Grinder,Home & Kitchen,North,1,3499,3499,2309
+ORD-10338,2025-11-07,Running Shoes,Fashion,North,2,3299,6598,3629
+ORD-10339,2025-11-08,Mixer Grinder,Home & Kitchen,North,1,3149,3149,2309
+ORD-10340,2025-11-10,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10341,2025-11-10,Sunglasses,Fashion,South,3,1499,4497,2024
+ORD-10342,2025-11-10,Notebook Pack,Stationery,South,3,399,1197,598
+ORD-10343,2025-11-11,Notebook Pack,Stationery,North,5,379,1895,998
+ORD-10344,2025-11-11,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10345,2025-11-13,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10346,2025-11-13,Notebook Pack,Stationery,West,3,379,1137,598
+ORD-10347,2025-11-14,Mixer Grinder,Home & Kitchen,East,2,3324,6648,4619
+ORD-10348,2025-11-14,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10349,2025-11-15,Wireless Earbuds,Electronics,West,2,2374,4748,2999
+ORD-10350,2025-11-16,Air Fryer,Home & Kitchen,East,2,6174,12348,8839
+ORD-10351,2025-11-16,Mixer Grinder,Home & Kitchen,West,2,3324,6648,4619
+ORD-10352,2025-11-17,Smartphone,Electronics,South,1,18049,18049,14819
+ORD-10353,2025-11-17,Gel Pen Set,Stationery,North,8,249,1992,837
+ORD-10354,2025-11-17,Wireless Earbuds,Electronics,North,4,2374,9496,5998
+ORD-10355,2025-11-18,Notebook Pack,Stationery,North,4,379,1516,798
+ORD-10356,2025-11-18,Smartwatch,Electronics,East,2,5999,11998,7799
+ORD-10357,2025-11-19,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10358,2025-11-20,Air Fryer,Home & Kitchen,South,1,6174,6174,4419
+ORD-10359,2025-11-20,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10360,2025-11-20,Mixer Grinder,Home & Kitchen,South,4,3499,13996,9237
+ORD-10361,2025-11-21,Wireless Earbuds,Electronics,North,3,2499,7497,4498
+ORD-10362,2025-11-21,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10363,2025-11-21,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10364,2025-11-21,Notebook Pack,Stationery,South,5,359,1795,998
+ORD-10365,2025-11-22,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10366,2025-11-23,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10367,2025-11-25,Gel Pen Set,Stationery,South,6,249,1494,627
+ORD-10368,2025-11-25,Gel Pen Set,Stationery,North,7,237,1659,732
+ORD-10369,2025-11-26,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10370,2025-11-26,Gel Pen Set,Stationery,South,2,237,474,209
+ORD-10371,2025-11-26,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10372,2025-11-27,Mixer Grinder,Home & Kitchen,East,4,3324,13296,9237
+ORD-10373,2025-11-27,Gel Pen Set,Stationery,South,5,249,1245,523
+ORD-10374,2025-11-27,Gel Pen Set,Stationery,West,6,249,1494,627
+ORD-10375,2025-11-28,Mixer Grinder,Home & Kitchen,North,3,3149,9447,6928
+ORD-10376,2025-11-28,Gel Pen Set,Stationery,West,7,249,1743,732
+ORD-10377,2025-11-28,Notebook Pack,Stationery,South,5,399,1995,998
+ORD-10378,2025-11-29,Sunglasses,Fashion,South,5,1349,6745,3373
+ORD-10379,2025-12-02,Wireless Earbuds,Electronics,East,5,2499,12495,7497
+ORD-10380,2025-12-02,Notebook Pack,Stationery,West,6,399,2394,1197
+ORD-10381,2025-12-04,Sunglasses,Fashion,North,4,1499,5996,2698
+ORD-10382,2025-12-04,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10383,2025-12-06,Gel Pen Set,Stationery,West,7,237,1659,732
+ORD-10384,2025-12-08,Backpack,Fashion,East,1,1619,1619,935
+ORD-10385,2025-12-09,Running Shoes,Fashion,West,5,3299,16495,9072
+ORD-10386,2025-12-09,Gel Pen Set,Stationery,West,2,224,448,209
+ORD-10387,2025-12-10,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10388,2025-12-12,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10389,2025-12-12,Sunglasses,Fashion,West,1,1424,1424,675
+ORD-10390,2025-12-12,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10391,2025-12-13,Running Shoes,Fashion,North,5,3134,15670,9072
+ORD-10392,2025-12-13,Gel Pen Set,Stationery,South,7,249,1743,732
+ORD-10393,2025-12-13,Sunglasses,Fashion,South,3,1499,4497,2024
+ORD-10394,2025-12-14,Running Shoes,Fashion,West,2,3299,6598,3629
+ORD-10395,2025-12-14,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10396,2025-12-14,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10397,2025-12-16,Running Shoes,Fashion,West,5,3134,15670,9072
+ORD-10398,2025-12-16,Sunglasses,Fashion,South,3,1349,4047,2024
+ORD-10399,2025-12-17,Wireless Earbuds,Electronics,South,1,2499,2499,1499
+ORD-10400,2025-12-17,Water Purifier,Home & Kitchen,East,1,12999,12999,9099
+ORD-10401,2025-12-17,Backpack,Fashion,South,5,1709,8545,4677
+ORD-10402,2025-12-17,Water Purifier,Home & Kitchen,East,2,12999,25998,18199
+ORD-10403,2025-12-18,Air Fryer,Home & Kitchen,South,2,5849,11698,8839
+ORD-10404,2025-12-18,Notebook Pack,Stationery,South,3,399,1197,598
+ORD-10405,2025-12-21,Running Shoes,Fashion,West,4,3299,13196,7258
+ORD-10406,2025-12-21,Backpack,Fashion,North,5,1709,8545,4677
+ORD-10407,2025-12-23,Notebook Pack,Stationery,West,6,379,2274,1197
+ORD-10408,2025-12-23,Mixer Grinder,Home & Kitchen,South,1,3499,3499,2309
+ORD-10409,2025-12-24,Gel Pen Set,Stationery,East,3,249,747,314
+ORD-10410,2025-12-24,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10411,2025-12-25,Smartwatch,Electronics,East,1,5999,5999,3899
+ORD-10412,2025-12-25,Sunglasses,Fashion,South,5,1424,7120,3373
+ORD-10413,2025-12-25,Sunglasses,Fashion,North,2,1499,2998,1349
+ORD-10414,2025-12-25,Mixer Grinder,Home & Kitchen,North,1,3149,3149,2309
+ORD-10415,2025-12-26,Smartphone,Electronics,East,2,17099,34198,29638
+ORD-10416,2025-12-27,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10417,2025-12-28,Running Shoes,Fashion,East,3,2969,8907,5443
+ORD-10418,2025-12-28,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10419,2025-12-30,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10420,2025-12-30,Air Fryer,Home & Kitchen,West,1,6174,6174,4419
+ORD-10421,2025-12-30,Mixer Grinder,Home & Kitchen,East,3,3499,10497,6928
+ORD-10422,2025-12-31,Notebook Pack,Stationery,South,8,399,3192,1596
+ORD-10423,2025-12-31,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10424,2026-01-01,Running Shoes,Fashion,West,3,3134,9402,5443
+ORD-10425,2026-01-01,Sunglasses,Fashion,North,1,1499,1499,675
+ORD-10426,2026-01-02,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10427,2026-01-02,Gel Pen Set,Stationery,South,3,224,672,314
+ORD-10428,2026-01-02,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10429,2026-01-03,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10430,2026-01-04,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10431,2026-01-04,Mixer Grinder,Home & Kitchen,South,2,3499,6998,4619
+ORD-10432,2026-01-05,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10433,2026-01-09,Backpack,Fashion,East,3,1799,5397,2806
+ORD-10434,2026-01-09,Smartwatch,Electronics,South,1,5999,5999,3899
+ORD-10435,2026-01-10,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10436,2026-01-12,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10437,2026-01-12,Backpack,Fashion,North,1,1619,1619,935
+ORD-10438,2026-01-13,Backpack,Fashion,East,4,1619,6476,3742
+ORD-10439,2026-01-13,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10440,2026-01-14,Water Purifier,Home & Kitchen,East,2,12999,25998,18199
+ORD-10441,2026-01-15,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10442,2026-01-18,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10443,2026-01-18,Sunglasses,Fashion,East,2,1499,2998,1349
+ORD-10444,2026-01-19,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10445,2026-01-19,Wireless Earbuds,Electronics,North,4,2499,9996,5998
+ORD-10446,2026-01-20,Smartphone,Electronics,East,1,18999,18999,14819
+ORD-10447,2026-01-23,Sunglasses,Fashion,East,2,1499,2998,1349
+ORD-10448,2026-01-25,Notebook Pack,Stationery,West,7,359,2513,1396
+ORD-10449,2026-01-25,Air Fryer,Home & Kitchen,West,2,6499,12998,8839
+ORD-10450,2026-01-27,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10451,2026-01-28,Running Shoes,Fashion,North,5,3134,15670,9072
+ORD-10452,2026-01-28,Gel Pen Set,Stationery,South,5,249,1245,523
+ORD-10453,2026-01-29,Sunglasses,Fashion,West,3,1499,4497,2024
+ORD-10454,2026-01-30,Air Fryer,Home & Kitchen,East,2,5849,11698,8839
+ORD-10455,2026-01-31,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10456,2026-02-01,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10457,2026-02-02,Notebook Pack,Stationery,North,5,399,1995,998
+ORD-10458,2026-02-02,Running Shoes,Fashion,West,3,3134,9402,5443
+ORD-10459,2026-02-04,Gel Pen Set,Stationery,West,3,224,672,314
+ORD-10460,2026-02-05,Mixer Grinder,Home & Kitchen,South,3,3324,9972,6928
+ORD-10461,2026-02-05,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10462,2026-02-05,Sunglasses,Fashion,South,5,1424,7120,3373
+ORD-10463,2026-02-07,Notebook Pack,Stationery,South,4,379,1516,798
+ORD-10464,2026-02-08,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10465,2026-02-08,Sunglasses,Fashion,South,5,1499,7495,3373
+ORD-10466,2026-02-08,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10467,2026-02-10,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10468,2026-02-10,Sunglasses,Fashion,South,1,1349,1349,675
+ORD-10469,2026-02-12,Running Shoes,Fashion,North,4,2969,11876,7258
+ORD-10470,2026-02-12,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10471,2026-02-13,Wireless Earbuds,Electronics,South,5,2499,12495,7497
+ORD-10472,2026-02-13,Notebook Pack,Stationery,North,4,379,1516,798
+ORD-10473,2026-02-15,Notebook Pack,Stationery,North,6,379,2274,1197
+ORD-10474,2026-02-15,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10475,2026-02-15,Mixer Grinder,Home & Kitchen,West,1,3324,3324,2309
+ORD-10476,2026-02-16,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10477,2026-02-18,Air Fryer,Home & Kitchen,South,1,6174,6174,4419
+ORD-10478,2026-02-18,Notebook Pack,Stationery,South,4,399,1596,798
+ORD-10479,2026-02-19,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10480,2026-02-20,Running Shoes,Fashion,North,5,3299,16495,9072
+ORD-10481,2026-02-21,Wireless Earbuds,Electronics,West,1,2249,2249,1499
+ORD-10482,2026-02-22,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10483,2026-02-22,Notebook Pack,Stationery,East,3,379,1137,598
+ORD-10484,2026-02-22,Running Shoes,Fashion,East,3,3299,9897,5443
+ORD-10485,2026-02-23,Water Purifier,Home & Kitchen,North,1,12999,12999,9099
+ORD-10486,2026-02-24,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10487,2026-02-24,Notebook Pack,Stationery,South,5,399,1995,998
+ORD-10488,2026-02-25,Running Shoes,Fashion,West,1,3299,3299,1814
+ORD-10489,2026-02-26,Notebook Pack,Stationery,East,2,399,798,399
+ORD-10490,2026-02-27,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10491,2026-02-27,Backpack,Fashion,West,3,1799,5397,2806
+ORD-10492,2026-02-27,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10493,2026-02-28,Sunglasses,Fashion,East,1,1499,1499,675
+ORD-10494,2026-03-01,Mixer Grinder,Home & Kitchen,North,3,3324,9972,6928
+ORD-10495,2026-03-02,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10496,2026-03-03,Mixer Grinder,Home & Kitchen,North,1,3499,3499,2309
+ORD-10497,2026-03-03,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10498,2026-03-03,Notebook Pack,Stationery,West,7,379,2653,1396
+ORD-10499,2026-03-04,Notebook Pack,Stationery,South,3,399,1197,598
+ORD-10500,2026-03-04,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10501,2026-03-05,Mixer Grinder,Home & Kitchen,West,1,3149,3149,2309
+ORD-10502,2026-03-05,Mixer Grinder,Home & Kitchen,North,1,3499,3499,2309
+ORD-10503,2026-03-07,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10504,2026-03-07,Air Fryer,Home & Kitchen,West,1,5849,5849,4419
+ORD-10505,2026-03-09,Wireless Earbuds,Electronics,North,4,2499,9996,5998
+ORD-10506,2026-03-09,Wireless Earbuds,Electronics,South,2,2374,4748,2999
+ORD-10507,2026-03-11,Wireless Earbuds,Electronics,South,3,2374,7122,4498
+ORD-10508,2026-03-11,Gel Pen Set,Stationery,West,4,237,948,418
+ORD-10509,2026-03-12,Notebook Pack,Stationery,East,7,359,2513,1396
+ORD-10510,2026-03-13,Wireless Earbuds,Electronics,East,1,2249,2249,1499
+ORD-10511,2026-03-14,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10512,2026-03-17,Water Purifier,Home & Kitchen,South,2,12999,25998,18199
+ORD-10513,2026-03-19,Gel Pen Set,Stationery,West,3,237,711,314
+ORD-10514,2026-03-20,Notebook Pack,Stationery,North,6,379,2274,1197
+ORD-10515,2026-03-21,Laptop,Electronics,West,2,47699,95398,86918
+ORD-10516,2026-03-21,Gel Pen Set,Stationery,South,8,237,1896,837
+ORD-10517,2026-03-21,Wireless Earbuds,Electronics,East,2,2374,4748,2999
+ORD-10518,2026-03-22,Smartwatch,Electronics,West,2,5399,10798,7799
+ORD-10519,2026-03-23,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10520,2026-03-25,Gel Pen Set,Stationery,East,2,249,498,209
+ORD-10521,2026-03-25,Smartphone,Electronics,South,1,17099,17099,14819
+ORD-10522,2026-03-27,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10523,2026-03-27,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10524,2026-03-27,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10525,2026-03-28,Notebook Pack,Stationery,East,2,379,758,399
+ORD-10526,2026-03-28,Running Shoes,Fashion,West,4,2969,11876,7258
+ORD-10527,2026-03-29,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10528,2026-03-29,Wireless Earbuds,Electronics,West,5,2374,11870,7497
+ORD-10529,2026-03-30,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10530,2026-03-31,Mixer Grinder,Home & Kitchen,West,5,3324,16620,11547
+ORD-10531,2026-03-31,Running Shoes,Fashion,South,4,3134,12536,7258
+ORD-10532,2026-03-31,Notebook Pack,Stationery,South,7,379,2653,1396
+ORD-10533,2026-03-31,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10534,2026-04-01,Backpack,Fashion,West,4,1799,7196,3742
+ORD-10535,2026-04-03,Sunglasses,Fashion,South,3,1499,4497,2024
+ORD-10536,2026-04-06,Smartwatch,Electronics,South,1,5699,5699,3899
+ORD-10537,2026-04-06,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10538,2026-04-06,Wireless Earbuds,Electronics,South,3,2374,7122,4498
+ORD-10539,2026-04-08,Laptop,Electronics,North,1,50349,50349,43459
+ORD-10540,2026-04-10,Gel Pen Set,Stationery,South,2,249,498,209
+ORD-10541,2026-04-10,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10542,2026-04-12,Notebook Pack,Stationery,West,4,379,1516,798
+ORD-10543,2026-04-12,Notebook Pack,Stationery,South,2,379,758,399
+ORD-10544,2026-04-12,Smartwatch,Electronics,North,1,5399,5399,3899
+ORD-10545,2026-04-13,Gel Pen Set,Stationery,East,8,237,1896,837
+ORD-10546,2026-04-13,Gel Pen Set,Stationery,South,5,224,1120,523
+ORD-10547,2026-04-15,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10548,2026-04-16,Running Shoes,Fashion,West,5,2969,14845,9072
+ORD-10549,2026-04-18,Wireless Earbuds,Electronics,North,4,2374,9496,5998
+ORD-10550,2026-04-18,Wireless Earbuds,Electronics,South,5,2374,11870,7497
+ORD-10551,2026-04-19,Air Fryer,Home & Kitchen,East,2,6174,12348,8839
+ORD-10552,2026-04-20,Sunglasses,Fashion,West,4,1499,5996,2698
+ORD-10553,2026-04-22,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10554,2026-04-22,Wireless Earbuds,Electronics,North,4,2249,8996,5998
+ORD-10555,2026-04-22,Gel Pen Set,Stationery,East,4,249,996,418
+ORD-10556,2026-04-23,Backpack,Fashion,South,2,1799,3598,1871
+ORD-10557,2026-04-23,Wireless Earbuds,Electronics,East,2,2249,4498,2999
+ORD-10558,2026-04-23,Air Fryer,Home & Kitchen,South,2,6174,12348,8839
+ORD-10559,2026-04-24,Sunglasses,Fashion,North,2,1349,2698,1349
+ORD-10560,2026-04-24,Notebook Pack,Stationery,North,6,399,2394,1197
+ORD-10561,2026-04-25,Laptop,Electronics,North,2,47699,95398,86918
+ORD-10562,2026-04-26,Smartwatch,Electronics,East,1,5399,5399,3899
+ORD-10563,2026-04-26,Wireless Earbuds,Electronics,South,2,2499,4998,2999
+ORD-10564,2026-04-26,Notebook Pack,Stationery,North,3,359,1077,598
+ORD-10565,2026-04-27,Gel Pen Set,Stationery,North,4,249,996,418
+ORD-10566,2026-04-27,Water Purifier,Home & Kitchen,South,1,12349,12349,9099
+ORD-10567,2026-04-28,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10568,2026-04-29,Air Fryer,Home & Kitchen,West,1,6174,6174,4419
+ORD-10569,2026-05-01,Gel Pen Set,Stationery,South,7,237,1659,732
+ORD-10570,2026-05-01,Backpack,Fashion,West,1,1799,1799,935
+ORD-10571,2026-05-01,Backpack,Fashion,East,2,1709,3418,1871
+ORD-10572,2026-05-02,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10573,2026-05-03,Laptop,Electronics,South,2,52999,105998,86918
+ORD-10574,2026-05-03,Running Shoes,Fashion,North,1,3299,3299,1814
+ORD-10575,2026-05-03,Backpack,Fashion,East,5,1619,8095,4677
+ORD-10576,2026-05-04,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10577,2026-05-04,Notebook Pack,Stationery,North,8,399,3192,1596
+ORD-10578,2026-05-05,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10579,2026-05-06,Running Shoes,Fashion,East,3,3299,9897,5443
+ORD-10580,2026-05-07,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10581,2026-05-10,Backpack,Fashion,West,1,1799,1799,935
+ORD-10582,2026-05-11,Smartwatch,Electronics,West,1,5399,5399,3899
+ORD-10583,2026-05-12,Gel Pen Set,Stationery,North,3,237,711,314
+ORD-10584,2026-05-12,Notebook Pack,Stationery,South,7,399,2793,1396
+ORD-10585,2026-05-14,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10586,2026-05-14,Backpack,Fashion,North,5,1709,8545,4677
+ORD-10587,2026-05-15,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10588,2026-05-17,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10589,2026-05-17,Running Shoes,Fashion,East,4,3134,12536,7258
+ORD-10590,2026-05-21,Wireless Earbuds,Electronics,East,4,2374,9496,5998
+ORD-10591,2026-05-21,Notebook Pack,Stationery,North,3,359,1077,598
+ORD-10592,2026-05-21,Air Fryer,Home & Kitchen,North,1,5849,5849,4419
+ORD-10593,2026-05-24,Smartphone,Electronics,East,1,18049,18049,14819
+ORD-10594,2026-05-25,Sunglasses,Fashion,West,4,1424,5696,2698
+ORD-10595,2026-05-25,Notebook Pack,Stationery,West,2,359,718,399
+ORD-10596,2026-05-26,Notebook Pack,Stationery,West,6,399,2394,1197
+ORD-10597,2026-05-26,Backpack,Fashion,West,2,1709,3418,1871
+ORD-10598,2026-05-27,Air Fryer,Home & Kitchen,West,1,6174,6174,4419
+ORD-10599,2026-05-28,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10600,2026-05-28,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10601,2026-05-28,Backpack,Fashion,East,1,1619,1619,935
+ORD-10602,2026-05-29,Water Purifier,Home & Kitchen,East,1,12349,12349,9099
+ORD-10603,2026-05-29,Notebook Pack,Stationery,West,2,399,798,399
+ORD-10604,2026-05-29,Gel Pen Set,Stationery,West,3,249,747,314
+ORD-10605,2026-05-30,Running Shoes,Fashion,South,3,3134,9402,5443
+ORD-10606,2026-05-31,Water Purifier,Home & Kitchen,North,2,12999,25998,18199
+ORD-10607,2026-05-31,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10608,2026-06-01,Smartphone,Electronics,North,1,18049,18049,14819
+ORD-10609,2026-06-01,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10610,2026-06-02,Wireless Earbuds,Electronics,West,4,2499,9996,5998
+ORD-10611,2026-06-02,Gel Pen Set,Stationery,South,4,249,996,418
+ORD-10612,2026-06-03,Sunglasses,Fashion,East,4,1424,5696,2698
+ORD-10613,2026-06-03,Mixer Grinder,Home & Kitchen,South,2,3499,6998,4619
+ORD-10614,2026-06-04,Smartwatch,Electronics,West,2,5399,10798,7799
+ORD-10615,2026-06-04,Air Fryer,Home & Kitchen,North,1,6499,6499,4419
+ORD-10616,2026-06-04,Notebook Pack,Stationery,East,7,399,2793,1396
+ORD-10617,2026-06-05,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10618,2026-06-05,Notebook Pack,Stationery,East,3,379,1137,598
+ORD-10619,2026-06-05,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10620,2026-06-05,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10621,2026-06-07,Running Shoes,Fashion,North,3,2969,8907,5443
+ORD-10622,2026-06-08,Notebook Pack,Stationery,West,4,359,1436,798
+ORD-10623,2026-06-09,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10624,2026-06-09,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10625,2026-06-14,Wireless Earbuds,Electronics,West,4,2499,9996,5998
+ORD-10626,2026-06-15,Smartphone,Electronics,South,1,18999,18999,14819
+ORD-10627,2026-06-17,Mixer Grinder,Home & Kitchen,South,1,3499,3499,2309
+ORD-10628,2026-06-18,Running Shoes,Fashion,South,3,3299,9897,5443
+ORD-10629,2026-06-20,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10630,2026-06-21,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10631,2026-06-21,Backpack,Fashion,South,4,1799,7196,3742
+ORD-10632,2026-06-22,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10633,2026-06-23,Running Shoes,Fashion,East,1,3299,3299,1814
+ORD-10634,2026-06-23,Gel Pen Set,Stationery,South,5,249,1245,523
+ORD-10635,2026-06-24,Backpack,Fashion,South,2,1799,3598,1871
+ORD-10636,2026-06-24,Running Shoes,Fashion,West,4,3299,13196,7258
+ORD-10637,2026-06-24,Mixer Grinder,Home & Kitchen,South,3,3499,10497,6928
+ORD-10638,2026-06-25,Gel Pen Set,Stationery,West,4,249,996,418
+ORD-10639,2026-06-25,Gel Pen Set,Stationery,West,7,224,1568,732
+ORD-10640,2026-06-26,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10641,2026-06-27,Wireless Earbuds,Electronics,East,5,2499,12495,7497
+ORD-10642,2026-06-28,Sunglasses,Fashion,West,2,1499,2998,1349
+ORD-10643,2026-06-28,Running Shoes,Fashion,North,5,3299,16495,9072
+ORD-10644,2026-06-28,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10645,2026-06-28,Smartphone,Electronics,East,2,18999,37998,29638
+ORD-10646,2026-06-28,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10647,2026-06-30,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10648,2026-06-30,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10649,2026-07-01,Wireless Earbuds,Electronics,South,3,2249,6747,4498
+ORD-10650,2026-07-02,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10651,2026-07-02,Gel Pen Set,Stationery,West,6,249,1494,627
+ORD-10652,2026-07-02,Wireless Earbuds,Electronics,North,2,2249,4498,2999
+ORD-10653,2026-07-02,Notebook Pack,Stationery,West,5,379,1895,998
+ORD-10654,2026-07-03,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10655,2026-07-06,Smartphone,Electronics,South,2,18049,36098,29638
+ORD-10656,2026-07-06,Notebook Pack,Stationery,West,3,399,1197,598
+ORD-10657,2026-07-06,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10658,2026-07-06,Sunglasses,Fashion,South,1,1349,1349,675
+ORD-10659,2026-07-07,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10660,2026-07-08,Smartphone,Electronics,East,2,18049,36098,29638
+ORD-10661,2026-07-09,Wireless Earbuds,Electronics,North,4,2499,9996,5998
+ORD-10662,2026-07-11,Backpack,Fashion,South,2,1799,3598,1871
+ORD-10663,2026-07-11,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10664,2026-07-13,Backpack,Fashion,West,3,1799,5397,2806
+ORD-10665,2026-07-14,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10666,2026-07-16,Backpack,Fashion,North,2,1799,3598,1871
+ORD-10667,2026-07-19,Notebook Pack,Stationery,South,4,379,1516,798
+ORD-10668,2026-07-20,Smartwatch,Electronics,North,1,5999,5999,3899
+ORD-10669,2026-07-21,Gel Pen Set,Stationery,North,8,249,1992,837
+ORD-10670,2026-07-21,Air Fryer,Home & Kitchen,South,1,5849,5849,4419
+ORD-10671,2026-07-21,Sunglasses,Fashion,South,4,1499,5996,2698
+ORD-10672,2026-07-23,Wireless Earbuds,Electronics,North,2,2499,4998,2999
+ORD-10673,2026-07-23,Smartphone,Electronics,North,1,18999,18999,14819
+ORD-10674,2026-07-23,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10675,2026-07-24,Notebook Pack,Stationery,East,5,399,1995,998
+ORD-10676,2026-07-26,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10677,2026-07-26,Notebook Pack,Stationery,West,5,359,1795,998
+ORD-10678,2026-07-26,Wireless Earbuds,Electronics,East,3,2249,6747,4498
+ORD-10679,2026-07-26,Gel Pen Set,Stationery,West,6,249,1494,627
+ORD-10680,2026-07-27,Backpack,Fashion,North,1,1799,1799,935
+ORD-10681,2026-07-30,Smartwatch,Electronics,West,1,5999,5999,3899
+ORD-10682,2026-07-31,Smartphone,Electronics,East,1,17099,17099,14819
+ORD-10683,2026-07-31,Notebook Pack,Stationery,West,4,379,1516,798
+ORD-10684,2026-07-31,Air Fryer,Home & Kitchen,West,1,6499,6499,4419
+ORD-10685,2026-07-31,Backpack,Fashion,West,5,1799,8995,4677
+ORD-10686,2026-08-02,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10687,2026-08-02,Backpack,Fashion,East,4,1799,7196,3742
+ORD-10688,2026-08-03,Mixer Grinder,Home & Kitchen,West,3,3499,10497,6928
+ORD-10689,2026-08-03,Gel Pen Set,Stationery,North,2,249,498,209
+ORD-10690,2026-08-03,Smartphone,Electronics,North,2,17099,34198,29638
+ORD-10691,2026-08-03,Sunglasses,Fashion,East,2,1424,2848,1349
+ORD-10692,2026-08-04,Gel Pen Set,Stationery,South,8,237,1896,837
+ORD-10693,2026-08-05,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10694,2026-08-05,Wireless Earbuds,Electronics,West,5,2499,12495,7497
+ORD-10695,2026-08-06,Wireless Earbuds,Electronics,West,2,2499,4998,2999
+ORD-10696,2026-08-07,Laptop,Electronics,North,2,47699,95398,86918
+ORD-10697,2026-08-07,Running Shoes,Fashion,North,2,3299,6598,3629
+ORD-10698,2026-08-09,Sunglasses,Fashion,West,3,1499,4497,2024
+ORD-10699,2026-08-09,Running Shoes,Fashion,West,1,2969,2969,1814
+ORD-10700,2026-08-10,Running Shoes,Fashion,North,5,3299,16495,9072
+ORD-10701,2026-08-10,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10702,2026-08-11,Air Fryer,Home & Kitchen,South,2,5849,11698,8839
+ORD-10703,2026-08-13,Gel Pen Set,Stationery,South,6,237,1422,627
+ORD-10704,2026-08-13,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10705,2026-08-13,Running Shoes,Fashion,North,2,2969,5938,3629
+ORD-10706,2026-08-14,Notebook Pack,Stationery,North,7,379,2653,1396
+ORD-10707,2026-08-15,Water Purifier,Home & Kitchen,North,2,12999,25998,18199
+ORD-10708,2026-08-15,Wireless Earbuds,Electronics,West,3,2499,7497,4498
+ORD-10709,2026-08-16,Backpack,Fashion,East,1,1709,1709,935
+ORD-10710,2026-08-16,Sunglasses,Fashion,North,3,1499,4497,2024
+ORD-10711,2026-08-17,Smartphone,Electronics,South,2,17099,34198,29638
+ORD-10712,2026-08-17,Notebook Pack,Stationery,West,2,399,798,399
+ORD-10713,2026-08-17,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10714,2026-08-19,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10715,2026-08-19,Sunglasses,Fashion,West,2,1424,2848,1349
+ORD-10716,2026-08-19,Running Shoes,Fashion,South,5,3299,16495,9072
+ORD-10717,2026-08-19,Air Fryer,Home & Kitchen,North,1,6499,6499,4419
+ORD-10718,2026-08-21,Gel Pen Set,Stationery,North,6,224,1344,627
+ORD-10719,2026-08-22,Notebook Pack,Stationery,West,8,399,3192,1596
+ORD-10720,2026-08-24,Wireless Earbuds,Electronics,West,4,2249,8996,5998
+ORD-10721,2026-08-25,Notebook Pack,Stationery,South,3,359,1077,598
+ORD-10722,2026-08-25,Sunglasses,Fashion,South,5,1349,6745,3373
+ORD-10723,2026-08-26,Mixer Grinder,Home & Kitchen,West,1,3499,3499,2309
+ORD-10724,2026-08-26,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10725,2026-08-27,Smartphone,Electronics,North,1,18999,18999,14819
+ORD-10726,2026-08-28,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10727,2026-08-28,Mixer Grinder,Home & Kitchen,South,1,3149,3149,2309
+ORD-10728,2026-08-29,Gel Pen Set,Stationery,North,3,249,747,314
+ORD-10729,2026-08-30,Smartwatch,Electronics,South,2,5999,11998,7799
+ORD-10730,2026-09-02,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10731,2026-09-03,Notebook Pack,Stationery,North,4,399,1596,798
+ORD-10732,2026-09-05,Air Fryer,Home & Kitchen,South,1,6174,6174,4419
+ORD-10733,2026-09-06,Backpack,Fashion,South,3,1799,5397,2806
+ORD-10734,2026-09-06,Mixer Grinder,Home & Kitchen,South,5,3499,17495,11547
+ORD-10735,2026-09-08,Sunglasses,Fashion,East,2,1499,2998,1349
+ORD-10736,2026-09-09,Notebook Pack,Stationery,South,4,379,1516,798
+ORD-10737,2026-09-10,Backpack,Fashion,East,1,1709,1709,935
+ORD-10738,2026-09-10,Wireless Earbuds,Electronics,West,3,2374,7122,4498
+ORD-10739,2026-09-11,Sunglasses,Fashion,East,4,1499,5996,2698
+ORD-10740,2026-09-12,Mixer Grinder,Home & Kitchen,West,2,3499,6998,4619
+ORD-10741,2026-09-13,Gel Pen Set,Stationery,West,3,249,747,314
+ORD-10742,2026-09-14,Gel Pen Set,Stationery,North,5,249,1245,523
+ORD-10743,2026-09-14,Wireless Earbuds,Electronics,South,4,2374,9496,5998
+ORD-10744,2026-09-15,Smartwatch,Electronics,South,1,5699,5699,3899
+ORD-10745,2026-09-15,Gel Pen Set,Stationery,West,3,237,711,314
+ORD-10746,2026-09-15,Mixer Grinder,Home & Kitchen,North,3,3499,10497,6928
+ORD-10747,2026-09-17,Smartphone,Electronics,West,1,18049,18049,14819
+ORD-10748,2026-09-17,Mixer Grinder,Home & Kitchen,North,5,3499,17495,11547
+ORD-10749,2026-09-18,Sunglasses,Fashion,North,4,1499,5996,2698
+ORD-10750,2026-09-18,Notebook Pack,Stationery,North,2,359,718,399
+ORD-10751,2026-09-19,Gel Pen Set,Stationery,South,3,249,747,314
+ORD-10752,2026-09-20,Gel Pen Set,Stationery,East,3,249,747,314
+ORD-10753,2026-09-20,Mixer Grinder,Home & Kitchen,South,4,3149,12596,9237
+ORD-10754,2026-09-21,Smartphone,Electronics,West,2,18999,37998,29638
+ORD-10755,2026-09-21,Gel Pen Set,Stationery,East,2,249,498,209
+ORD-10756,2026-09-22,Notebook Pack,Stationery,East,4,379,1516,798
+ORD-10757,2026-09-22,Laptop,Electronics,South,2,47699,95398,86918
+ORD-10758,2026-09-22,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10759,2026-09-23,Backpack,Fashion,West,3,1709,5127,2806
+ORD-10760,2026-09-23,Running Shoes,Fashion,North,1,3134,3134,1814
+ORD-10761,2026-09-24,Mixer Grinder,Home & Kitchen,South,3,3149,9447,6928
+ORD-10762,2026-09-24,Sunglasses,Fashion,North,1,1349,1349,675
+ORD-10763,2026-09-25,Running Shoes,Fashion,West,1,3134,3134,1814
+ORD-10764,2026-09-25,Notebook Pack,Stationery,North,5,399,1995,998
+ORD-10765,2026-09-25,Gel Pen Set,Stationery,West,3,249,747,314
+ORD-10766,2026-09-27,Backpack,Fashion,West,2,1799,3598,1871
+ORD-10767,2026-09-27,Running Shoes,Fashion,West,5,3299,16495,9072
+ORD-10768,2026-09-28,Wireless Earbuds,Electronics,North,3,2374,7122,4498
+ORD-10769,2026-09-28,Notebook Pack,Stationery,South,6,359,2154,1197
+ORD-10770,2026-09-28,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10771,2026-09-29,Smartwatch,Electronics,East,2,5999,11998,7799
+ORD-10772,2026-09-29,Wireless Earbuds,Electronics,West,1,2249,2249,1499
+ORD-10773,2026-10-02,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10774,2026-10-02,Running Shoes,Fashion,East,2,3134,6268,3629
+ORD-10775,2026-10-02,Laptop,Electronics,South,1,52999,52999,43459
+ORD-10776,2026-10-03,Smartwatch,Electronics,North,1,5399,5399,3899
+ORD-10777,2026-10-03,Backpack,Fashion,North,5,1799,8995,4677
+ORD-10778,2026-10-04,Smartwatch,Electronics,North,2,5999,11998,7799
+ORD-10779,2026-10-04,Wireless Earbuds,Electronics,West,4,2249,8996,5998
+ORD-10780,2026-10-04,Sunglasses,Fashion,South,3,1349,4047,2024
+ORD-10781,2026-10-04,Smartphone,Electronics,West,1,17099,17099,14819
+ORD-10782,2026-10-07,Laptop,Electronics,North,1,52999,52999,43459
+ORD-10783,2026-10-07,Smartphone,Electronics,South,2,18999,37998,29638
+ORD-10784,2026-10-08,Laptop,Electronics,West,1,52999,52999,43459
+ORD-10785,2026-10-09,Sunglasses,Fashion,North,2,1424,2848,1349
+ORD-10786,2026-10-10,Sunglasses,Fashion,East,4,1499,5996,2698
+ORD-10787,2026-10-10,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10788,2026-10-10,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10789,2026-10-10,Notebook Pack,Stationery,East,8,359,2872,1596
+ORD-10790,2026-10-11,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10791,2026-10-11,Notebook Pack,Stationery,South,2,359,718,399
+ORD-10792,2026-10-12,Notebook Pack,Stationery,West,4,399,1596,798
+ORD-10793,2026-10-12,Notebook Pack,Stationery,West,5,399,1995,998
+ORD-10794,2026-10-12,Backpack,Fashion,North,4,1619,6476,3742
+ORD-10795,2026-10-12,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10796,2026-10-12,Backpack,Fashion,North,4,1799,7196,3742
+ORD-10797,2026-10-13,Wireless Earbuds,Electronics,East,2,2499,4998,2999
+ORD-10798,2026-10-14,Sunglasses,Fashion,South,2,1499,2998,1349
+ORD-10799,2026-10-15,Gel Pen Set,Stationery,South,2,249,498,209
+ORD-10800,2026-10-15,Laptop,Electronics,South,2,50349,100698,86918
+ORD-10801,2026-10-15,Water Purifier,Home & Kitchen,West,1,12349,12349,9099
+ORD-10802,2026-10-15,Gel Pen Set,Stationery,West,3,237,711,314
+ORD-10803,2026-10-16,Air Fryer,Home & Kitchen,South,1,6499,6499,4419
+ORD-10804,2026-10-16,Running Shoes,Fashion,South,2,3299,6598,3629
+ORD-10805,2026-10-16,Water Purifier,Home & Kitchen,North,1,12999,12999,9099
+ORD-10806,2026-10-17,Water Purifier,Home & Kitchen,East,1,12349,12349,9099
+ORD-10807,2026-10-17,Backpack,Fashion,West,3,1619,4857,2806
+ORD-10808,2026-10-18,Air Fryer,Home & Kitchen,North,1,6499,6499,4419
+ORD-10809,2026-10-18,Smartphone,Electronics,West,2,17099,34198,29638
+ORD-10810,2026-10-19,Notebook Pack,Stationery,East,7,399,2793,1396
+ORD-10811,2026-10-20,Backpack,Fashion,North,2,1709,3418,1871
+ORD-10812,2026-10-20,Backpack,Fashion,West,1,1799,1799,935
+ORD-10813,2026-10-20,Running Shoes,Fashion,East,1,3134,3134,1814
+ORD-10814,2026-10-20,Notebook Pack,Stationery,South,2,399,798,399
+ORD-10815,2026-10-21,Notebook Pack,Stationery,West,6,359,2154,1197
+ORD-10816,2026-10-21,Notebook Pack,Stationery,North,2,379,758,399
+ORD-10817,2026-10-22,Running Shoes,Fashion,East,4,2969,11876,7258
+ORD-10818,2026-10-23,Notebook Pack,Stationery,East,7,379,2653,1396
+ORD-10819,2026-10-23,Water Purifier,Home & Kitchen,West,2,12999,25998,18199
+ORD-10820,2026-10-24,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10821,2026-10-24,Wireless Earbuds,Electronics,East,4,2499,9996,5998
+ORD-10822,2026-10-25,Gel Pen Set,Stationery,West,4,237,948,418
+ORD-10823,2026-10-26,Air Fryer,Home & Kitchen,East,2,6499,12998,8839
+ORD-10824,2026-10-26,Mixer Grinder,Home & Kitchen,East,3,3149,9447,6928
+ORD-10825,2026-10-26,Mixer Grinder,Home & Kitchen,West,1,3149,3149,2309
+ORD-10826,2026-10-26,Air Fryer,Home & Kitchen,South,2,6499,12998,8839
+ORD-10827,2026-10-28,Notebook Pack,Stationery,West,4,359,1436,798
+ORD-10828,2026-10-29,Running Shoes,Fashion,South,4,3134,12536,7258
+ORD-10829,2026-10-29,Backpack,Fashion,South,4,1709,6836,3742
+ORD-10830,2026-10-30,Running Shoes,Fashion,South,2,2969,5938,3629
+ORD-10831,2026-10-30,Notebook Pack,Stationery,East,7,399,2793,1396
+ORD-10832,2026-10-31,Wireless Earbuds,Electronics,West,2,2499,4998,2999
+ORD-10833,2026-10-31,Wireless Earbuds,Electronics,East,3,2499,7497,4498
+ORD-10834,2026-10-31,Gel Pen Set,Stationery,East,6,224,1344,627
+ORD-10835,2026-10-31,Gel Pen Set,Stationery,South,6,249,1494,627
+ORD-10836,2026-11-01,Smartwatch,Electronics,West,2,5399,10798,7799
+ORD-10837,2026-11-02,Sunglasses,Fashion,North,4,1499,5996,2698
+ORD-10838,2026-11-02,Notebook Pack,Stationery,South,7,399,2793,1396
+ORD-10839,2026-11-03,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10840,2026-11-03,Smartphone,Electronics,West,1,18999,18999,14819
+ORD-10841,2026-11-04,Mixer Grinder,Home & Kitchen,North,2,3149,6298,4619
+ORD-10842,2026-11-04,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10843,2026-11-04,Wireless Earbuds,Electronics,East,3,2249,6747,4498
+ORD-10844,2026-11-05,Mixer Grinder,Home & Kitchen,East,1,3499,3499,2309
+ORD-10845,2026-11-06,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10846,2026-11-07,Running Shoes,Fashion,East,2,3134,6268,3629
+ORD-10847,2026-11-07,Backpack,Fashion,West,1,1619,1619,935
+ORD-10848,2026-11-09,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10849,2026-11-09,Wireless Earbuds,Electronics,East,2,2499,4998,2999
+ORD-10850,2026-11-09,Backpack,Fashion,North,2,1619,3238,1871
+ORD-10851,2026-11-09,Notebook Pack,Stationery,North,3,399,1197,598
+ORD-10852,2026-11-10,Mixer Grinder,Home & Kitchen,South,3,3149,9447,6928
+ORD-10853,2026-11-10,Water Purifier,Home & Kitchen,South,1,12999,12999,9099
+ORD-10854,2026-11-11,Wireless Earbuds,Electronics,North,3,2499,7497,4498
+ORD-10855,2026-11-12,Running Shoes,Fashion,East,1,3299,3299,1814
+ORD-10856,2026-11-12,Sunglasses,Fashion,South,1,1499,1499,675
+ORD-10857,2026-11-13,Wireless Earbuds,Electronics,South,1,2499,2499,1499
+ORD-10858,2026-11-13,Water Purifier,Home & Kitchen,South,2,11699,23398,18199
+ORD-10859,2026-11-14,Notebook Pack,Stationery,West,5,379,1895,998
+ORD-10860,2026-11-14,Running Shoes,Fashion,West,2,3299,6598,3629
+ORD-10861,2026-11-15,Notebook Pack,Stationery,North,2,399,798,399
+ORD-10862,2026-11-15,Laptop,Electronics,West,2,50349,100698,86918
+ORD-10863,2026-11-16,Laptop,Electronics,West,2,52999,105998,86918
+ORD-10864,2026-11-16,Smartphone,Electronics,North,2,18999,37998,29638
+ORD-10865,2026-11-16,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10866,2026-11-17,Running Shoes,Fashion,West,1,2969,2969,1814
+ORD-10867,2026-11-17,Air Fryer,Home & Kitchen,East,1,6499,6499,4419
+ORD-10868,2026-11-18,Running Shoes,Fashion,South,1,3299,3299,1814
+ORD-10869,2026-11-18,Smartwatch,Electronics,West,2,5999,11998,7799
+ORD-10870,2026-11-19,Running Shoes,Fashion,North,3,3299,9897,5443
+ORD-10871,2026-11-19,Backpack,Fashion,South,2,1619,3238,1871
+ORD-10872,2026-11-19,Wireless Earbuds,Electronics,North,5,2499,12495,7497
+ORD-10873,2026-11-20,Mixer Grinder,Home & Kitchen,West,5,3324,16620,11547
+ORD-10874,2026-11-20,Water Purifier,Home & Kitchen,West,1,12999,12999,9099
+ORD-10875,2026-11-21,Gel Pen Set,Stationery,East,8,224,1792,837
+ORD-10876,2026-11-21,Gel Pen Set,Stationery,West,2,249,498,209
+ORD-10877,2026-11-21,Wireless Earbuds,Electronics,West,1,2499,2499,1499
+ORD-10878,2026-11-21,Gel Pen Set,Stationery,West,8,224,1792,837
+ORD-10879,2026-11-22,Water Purifier,Home & Kitchen,North,1,11699,11699,9099
+ORD-10880,2026-11-23,Mixer Grinder,Home & Kitchen,West,4,3499,13996,9237
+ORD-10881,2026-11-24,Wireless Earbuds,Electronics,West,3,2499,7497,4498
+ORD-10882,2026-11-24,Notebook Pack,Stationery,North,5,379,1895,998
+ORD-10883,2026-11-25,Smartwatch,Electronics,East,2,5999,11998,7799
+ORD-10884,2026-11-25,Running Shoes,Fashion,East,2,3299,6598,3629
+ORD-10885,2026-11-25,Gel Pen Set,Stationery,East,8,249,1992,837
+ORD-10886,2026-11-25,Air Fryer,Home & Kitchen,North,2,6499,12998,8839
+ORD-10887,2026-11-26,Mixer Grinder,Home & Kitchen,West,3,3499,10497,6928
+ORD-10888,2026-11-26,Smartphone,Electronics,North,1,17099,17099,14819
+ORD-10889,2026-11-26,Backpack,Fashion,South,3,1709,5127,2806
+ORD-10890,2026-11-27,Notebook Pack,Stationery,North,7,399,2793,1396
+ORD-10891,2026-11-28,Notebook Pack,Stationery,West,4,399,1596,798
+ORD-10892,2026-11-28,Wireless Earbuds,Electronics,West,1,2249,2249,1499
+ORD-10893,2026-11-30,Sunglasses,Fashion,South,1,1424,1424,675
